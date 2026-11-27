@@ -36,7 +36,8 @@ export const MAIN_STEPS: JourneyStep[] = [
   // easiest first (2026-11-07): ids keep their old numbers, the order of this list is the order of the chapters
   { id: 'm01-hello', kind: 'main', goal: { event: 'npc_open', where: { npc: 'guide' } }, reward: R(20, 5), guide: { npc: 'guide' } },
   { id: 'm03-look', kind: 'main', goal: { event: ['avatar_save', 'clothes_wardrobe_save'] }, reward: R(20, 10), guide: { area: 'clothes' } },
-  { id: 'm07-friend', kind: 'main', goal: { event: ['chat_send', 'friend_request'] }, reward: R(20, 10) },
+  // id kept from "Make a friend" (2026-11-27: now a solo shadowing lesson, so it never waits for other players)
+  { id: 'm07-friend', kind: 'main', goal: { event: 'shadowing_done' }, reward: R(20, 10), guide: { open: 'shadow' } },
   { id: 'm10-sports', kind: 'main', goal: { event: 'minigame_done', where: { game: PLAY } }, reward: R(30, 10), guide: { area: 'sports' } },
   { id: 'm08-river', kind: 'main', goal: { event: ['ferry_board', 'boat_board'] }, reward: R(30, 10), guide: { place: 'ferry' } },
   { id: 'm04-shopping', kind: 'main', goal: { event: 'shopping_done' }, reward: R(30, 10), guide: { area: 'supermarket' } },
@@ -83,7 +84,8 @@ export const DAILY_POOL: JourneyStep[] = [
   { id: 'd-fish', kind: 'daily', goal: { event: 'fishing_catch', count: 2 }, reward: R(10, 3), guide: { place: 'fishing' } },
   { id: 'd-cook', kind: 'daily', goal: { event: 'minigame_done', where: { game: 'cooking' } }, reward: R(15, 3), guide: { place: 'kitchen' } },
   { id: 'd-read', kind: 'daily', goal: { event: 'book_quiz' }, reward: R(15, 3), guide: { place: 'library' } },
-  { id: 'd-chat', kind: 'daily', goal: { event: 'chat_send', count: 3 }, reward: R(10, 3) },
+  // id kept from "Say 3 things in the chat": now solo, talk to 3 shopkeepers
+  { id: 'd-chat', kind: 'daily', goal: { event: 'npc_open', count: 3 }, reward: R(10, 3) },
   { id: 'd-sport', kind: 'daily', goal: { event: 'minigame_done', where: { game: PLAY } }, reward: R(15, 3), guide: { area: 'sports' } },
   { id: 'd-hug', kind: 'daily', goal: { event: 'critter_hug' }, reward: R(10, 2) },
   { id: 'd-quiz', kind: 'daily', goal: { event: 'quiz_done' }, reward: R(15, 3) },

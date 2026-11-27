@@ -81,3 +81,13 @@ test('a counter that moves without finishing a step is reported (so the state is
   assert.deepEqual(applyEvent(st, 'fishing_catch', { fish: 'perch' }).done.map((s) => s.id).includes('d-fish'), true);
   assert.equal(applyEvent(st, 'page_load', {}).counted, false);
 });
+
+test('chapter 3 and the daily d-chat can be done alone (shadowing, shopkeepers)', () => {
+  const st = fresh(['d-listen', 'd-shadow', 'd-chat']);
+  const r = applyEvent(st, 'shadowing_done', {});
+  assert.ok(r.done.some((s) => s.id === 'm07-friend'));
+  assert.ok(r.done.some((s) => s.id === 'd-shadow'));
+  for (const npc of ['guide', 'barista', 'grocer']) applyEvent(st, 'npc_open', { npc });
+  assert.ok(st.dailyDone.includes('d-chat'));
+  assert.equal(applyEvent(fresh(), 'chat_send', {}).done.length, 0);
+});

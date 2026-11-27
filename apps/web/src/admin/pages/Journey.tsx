@@ -17,7 +17,7 @@ interface JourneyStats {
 const CHAPTER: Record<string, string> = {
   'm01-hello': '1 · Chào Priya',
   'm03-look': '2 · Đổi trang phục',
-  'm07-friend': '3 · Bạn mới',
+  'm07-friend': '3 · Nói to lên',
   'm10-sports': '4 · Thể thao',
   'm08-river': '5 · Qua sông',
   'm04-shopping': '6 · Đi siêu thị',
