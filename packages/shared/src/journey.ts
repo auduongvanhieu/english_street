@@ -44,7 +44,8 @@ export const MAIN_STEPS: JourneyStep[] = [
   { id: 'm06-chef', kind: 'main', goal: { event: 'minigame_done', where: { game: 'cooking' } }, reward: R(30, 10), guide: { place: 'kitchen' } },
   { id: 'm11-book', kind: 'main', goal: { event: 'book_quiz' }, reward: R(30, 10), guide: { place: 'library' } },
   { id: 'm05-dinner', kind: 'main', goal: { event: 'restaurant_pay' }, reward: R(30, 10), guide: { area: 'restaurant' } },
-  { id: 'm09-hotel', kind: 'main', goal: { event: 'hotel_checkout' }, reward: R(40, 15), guide: { area: 'hotel' } },
+  // the hotel panel games (take a booking, be a guest) count too: they are what most players find first
+  { id: 'm09-hotel', kind: 'main', goal: { event: ['hotel_checkout', 'hotel_booking_done', 'hotel_guest_done'] }, reward: R(40, 15), guide: { area: 'hotel' } },
   { id: 'm02-coffee', kind: 'main', goal: { event: 'quest_end', where: { npc: 'barista', status: 'completed' } }, reward: R(30, 8), guide: { npc: 'barista' } },
   { id: 'm12-citizen', kind: 'main', goal: { event: 'stamp', stamps: 6 }, reward: R(100, 50) },
 ];
@@ -66,7 +67,7 @@ export const AREA_STEPS: JourneyStep[] = [
   ...area('cinema', [['cards', cards('cinema')], ['read', { event: 'book_quiz' }, { place: 'library' }], ['usher', talk('usher')]]),
   ...area('station', [['cards', cards('station')], ['tickets', { event: 'station_tickets_done' }], ['master', talk('stationmaster')]]),
   ...area('hospital', [['cards', cards('hospital')], ['pharmacy', { event: 'hospital_pharmacy_done' }], ['doctor', talk('doctor')]]),
-  ...area('hotel', [['checkin', { event: 'hotel_checkin' }], ['service', { event: 'hotel_room_service' }], ['checkout', { event: 'hotel_checkout' }]]),
+  ...area('hotel', [['checkin', { event: ['hotel_checkin', 'hotel_booking_done'] }], ['service', { event: ['hotel_room_service', 'hotel_guest_done'] }], ['checkout', { event: 'hotel_checkout' }]]),
   ...area('sports', [['goal', { event: 'football_goal' }], ['hoops', { event: 'minigame_done', where: { game: 'hoops' } }], ['coach', { event: 'minigame_done', where: { game: 'coach' } }]]),
   ...area('river', [['ferry', { event: 'ferry_board' }, { place: 'ferry' }], ['row', { event: 'boat_board' }, { place: 'kiosk' }], ['fish', { event: 'fishing_catch', count: 3 }, { place: 'fishing' }]]),
 ];

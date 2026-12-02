@@ -91,3 +91,11 @@ test('chapter 3 and the daily d-chat can be done alone (shadowing, shopkeepers)'
   assert.ok(st.dailyDone.includes('d-chat'));
   assert.equal(applyEvent(fresh(), 'chat_send', {}).done.length, 0);
 });
+
+test('the hotel panel games count for the hotel chapter and two hotel tasks', () => {
+  const st = fresh();
+  const r = applyEvent(st, 'hotel_booking_done', { correct: 10, total: 12 });
+  assert.ok(r.done.some((s) => s.id === 'm09-hotel'));
+  assert.ok(r.done.some((s) => s.id === 'a-hotel-checkin'));
+  assert.ok(applyEvent(st, 'hotel_guest_done', {}).done.some((s) => s.id === 'a-hotel-service'));
+});
