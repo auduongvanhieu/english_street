@@ -7,5 +7,8 @@ canvas { display: block; touch-action: none; }
 
 /* phone keyboard open (chat, forms): the corner HUD steps aside so the chat bar and the game stay clear */
 html.kb-open .hud-top { display: none; }
+/* keyboard open: sheets (NPC talk, forms) fill exactly the visible part of the screen, so the input sits right on the
+   keyboard. A padding of the keyboard height was lifted twice on iOS (the page was already shrunk or panned). */
+html.kb-open .es-sheet { position: fixed; inset: auto 0; top: var(--vvtop, 0px); height: var(--vvh, 100dvh); }
 /* phones: the top-right menu opens as a row across the top; the chips on the left step aside meanwhile */
 html.hud-row-open .hud-left { display: none; }

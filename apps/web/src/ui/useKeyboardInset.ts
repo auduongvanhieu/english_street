@@ -16,6 +16,7 @@ export function useKeyboardInset() {
       // what is really visible (iOS keeps 100dvh while the keyboard covers half of it)
       root.style.setProperty('--vvh', `${Math.round(vv.height)}px`);
       // bottom edge of what is visible, in fixed-position coordinates: the chat bar sits right on the keyboard
+      root.style.setProperty('--vvtop', `${Math.round(vv.offsetTop)}px`);
       root.style.setProperty('--vvbottom', `${Math.round(vv.offsetTop + vv.height)}px`);
       root.classList.toggle('kb-open', covered > 120);
       // iOS scrolls the whole page up to show the focused field, which drags the game and the HUD with it
@@ -30,6 +31,7 @@ export function useKeyboardInset() {
       root.style.removeProperty('--kb');
       root.style.removeProperty('--vvh');
       root.style.removeProperty('--vvbottom');
+      root.style.removeProperty('--vvtop');
       root.classList.remove('kb-open');
     };
   }, []);
