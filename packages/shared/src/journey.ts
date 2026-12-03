@@ -17,6 +17,8 @@ export interface JourneyGoal {
   count?: number;
   /** special goal: number of passport stamps */
   stamps?: number;
+  /** other events that count too, each with its own props (same count) */
+  or?: Omit<JourneyGoal, 'count' | 'stamps' | 'or'>[];
 }
 /** Where "Take me there" goes. */
 export type JourneyGuide = { npc: string } | { area: AreaId } | { place: 'river' | 'ferry' | 'fishing' | 'kitchen' | 'kiosk' | 'library' } | { open: 'listen' | 'shadow' };
@@ -60,7 +62,7 @@ export const AREA_STEPS: JourneyStep[] = [
   ...area('zoo', [['cards', cards('zoo')], ['quiz', quiz('zoo')], ['keeper', talk('zookeeper')]]),
   ...area('farm', [['plant', { event: 'myfarm_plant' }], ['harvest', { event: 'myfarm_harvest' }], ['visit', { event: 'myfarm_visit' }]]),
   ...area('restaurant', [['order', { event: 'restaurant_order' }], ['cook', { event: 'minigame_done', where: { game: 'cooking' } }, { place: 'kitchen' }], ['tip', { event: 'restaurant_pay', where: { ok: true, tip: [10, 15, 20] } }]]),
-  ...area('supermarket', [['cards', cards('supermarket')], ['list', { event: 'shopping_done' }], ['grocer', talk('grocer')]]),
+  ...area('supermarket', [['cards', cards('supermarket')], ['list', { event: 'shopping_done' }], ['grocer', { ...talk('grocer'), or: [{ event: 'shopping_done', where: { till: true } }] }]]),
   ...area('home', [['cards', cards('home')], ['shelf', { event: 'book_bought' }, { place: 'library' }], ['mum', talk('mum')]]),
   ...area('school', [['cards', cards('school')], ['quiz', quiz('school')], ['teacher', talk('teacher')]]),
   ...area('clothes', [['cards', cards('clothes')], ['outfit', { event: 'clothes_wardrobe_save' }], ['stylist', talk('stylist')]]),
@@ -226,6 +228,7 @@ export interface JourneyEvent {
 
 /** Does an event match a goal? */
 export function goalMatches(goal: JourneyGoal, name: string, props: Record<string, unknown>): boolean {
+  if (goal.or?.some((g) => goalMatches(g, name, props))) return true;
   const names = Array.isArray(goal.event) ? goal.event : [goal.event];
   if (!names.includes(name)) return false;
   for (const [k, want] of Object.entries(goal.where ?? {})) {

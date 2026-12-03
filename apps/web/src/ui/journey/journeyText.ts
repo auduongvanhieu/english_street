@@ -52,7 +52,7 @@ const AREA: Record<string, Text> = {
   cards: { title: tk('Learn 5 words here'), how: tk('Tap things in this area to open 5 word cards.') },
   quiz: { title: tk('Pass the area quiz'), how: tk("Open the area guide and take the quiz.") },
   keeper: { title: tk('Help the zookeeper'), how: tk('Finish a conversation quest with the zookeeper.') },
-  grocer: { title: tk('Talk to the grocer'), how: tk('Finish a conversation quest at the supermarket.') },
+  grocer: { title: tk('Talk to the grocer'), how: tk('Pay Sam at the checkout after your shopping, or finish a conversation quest with Sam.') },
   mum: { title: tk('Talk to Mum'), how: tk('Finish a conversation quest with Mum at home.') },
   teacher: { title: tk('Go to class'), how: tk('Finish a conversation quest with the teacher.') },
   stylist: { title: tk('Talk to the stylist'), how: tk('Finish a conversation quest in the clothes shop.') },

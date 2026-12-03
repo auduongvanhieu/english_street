@@ -99,3 +99,10 @@ test('the hotel panel games count for the hotel chapter and two hotel tasks', ()
   assert.ok(r.done.some((s) => s.id === 'a-hotel-checkin'));
   assert.ok(applyEvent(st, 'hotel_guest_done', {}).done.some((s) => s.id === 'a-hotel-service'));
 });
+
+test('paying Sam at the supermarket till counts as talking to the grocer', () => {
+  const st = fresh();
+  assert.ok(!applyEvent(st, 'shopping_done', { till: false }).done.some((s) => s.id === 'a-supermarket-grocer'));
+  assert.ok(applyEvent(st, 'shopping_done', { till: true, correct: 4 }).done.some((s) => s.id === 'a-supermarket-grocer'));
+  assert.ok(applyEvent(fresh(), 'quest_end', { npc: 'grocer', status: 'completed' }).done.some((s) => s.id === 'a-supermarket-grocer'));
+});
