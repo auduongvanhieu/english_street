@@ -337,6 +337,8 @@ export default function App() {
     setPlayerName(name);
     const prof = useProfile.getState();
     await prof.refresh();
+    // the saved sign-in just turned out expired: the sign-in form shows it, don't knock as a guest without a pass
+    if (useProfile.getState().expired) return;
     void useArea.getState().syncLearned();
     const avatar = JSON.stringify(avatarLook(useProfile.getState().profile?.avatar ?? AvatarSchema.parse({})));
     const ok = await connect({ name, avatar, playerId: getPlayerId(), betaPass: getBetaPass() ?? undefined, humanPass: getHumanPass() ?? undefined, token: getToken() ?? undefined }, zone)

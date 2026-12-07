@@ -30,7 +30,7 @@ export function AuthScreen({
   connError: string | null;
 }) {
   const t = useT();
-  const { loggedIn, profile, login, register, logout } = useProfile();
+  const { loggedIn, profile, login, register, logout, expired } = useProfile();
   const [mode, setMode] = useState<Mode>(loggedIn ? 'login' : 'guest');
   const [code, setCode] = useState('');
   const [password2, setPassword2] = useState('');
@@ -49,6 +49,13 @@ export function AuthScreen({
   // Signed in = a saved token whose profile loaded; until then (or if it fails) the normal forms + check apply.
   const signedIn = loggedIn && !!profile;
   const needCaptcha = !signedIn && mode !== 'reset' && (mode !== 'guest' || !hasPass);
+  // the saved sign-in ran out (30 days without coming back) or was signed out: the sign-in form, with why
+  useEffect(() => {
+    if (!expired) return;
+    setMode('login');
+    setError(t('Your sign-in has expired. Please sign in again.'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [expired]);
   useEffect(() => {
     if (loggedIn && !profile) void useProfile.getState().refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps

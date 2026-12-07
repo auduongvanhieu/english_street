@@ -6,7 +6,7 @@ import { env } from './env';
 import { isBanned, userStatus } from './moderation';
 
 const scrypt = promisify(scryptCb) as (pw: string, salt: string, len: number) => Promise<Buffer>;
-const TOKEN_TTL_S = 30 * 24 * 3600;
+export const TOKEN_TTL_S = 30 * 24 * 3600;
 
 export async function hashPassword(pw: string): Promise<string> {
   const salt = randomBytes(16).toString('hex');

@@ -12,6 +12,8 @@ interface ProfileStore {
   profile: (Profile & { quota?: { turnsLeftToday: number; bonusTurns?: number }; streakGift?: { gems: number; ref: string } }) | null;
   loggedIn: boolean;
   refresh: () => Promise<void>;
+  /** the saved sign-in stopped working (expired / signed out): the sign-in form says so */
+  expired: boolean;
   login: (email: string, password: string, captcha: CaptchaAnswer) => Promise<void>;
   register: (email: string, password: string, name: string, captcha: CaptchaAnswer) => Promise<void>;
   /** New password with the 6-digit code from the e-mail: signs in. */
@@ -38,14 +40,18 @@ onLangChange((lang) => {
 export const useProfile = create<ProfileStore>((set, get) => ({
   profile: null,
   loggedIn: !!getToken(),
+  expired: false,
   async refresh() {
     try {
-      const profile = await fetchMe();
+      const { token, ...profile } = await fetchMe();
       // The saved sign-in no longer works (expired, or signed out by a moderator): the API answered as a guest.
       if (getToken() && !profile.email) {
         setSession(null, null);
-        set({ loggedIn: false });
+        set({ loggedIn: false, profile: null, expired: true });
+        return;
       }
+      // sliding sign-in: keep the renewed token so a player who comes back now and then stays signed in
+      if (token && getToken()) setSession(token, profile.id);
       set({ profile });
       syncLang(profile);
       // 💎 the 7-days-in-a-row gift: show it once
@@ -72,7 +78,7 @@ export const useProfile = create<ProfileStore>((set, get) => ({
   async login(email, password, captcha) {
     const r = await apiLogin(email, password, captcha);
     setSession(r.token, r.profile.id);
-    set({ profile: r.profile, loggedIn: true });
+    set({ profile: r.profile, loggedIn: true, expired: false });
     syncLang(r.profile);
   },
   async register(email, password, name, captcha) {

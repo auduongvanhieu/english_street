@@ -27,7 +27,7 @@ import {
   type VocabEntryDto,
 } from '@es/shared';
 import { getQuest, loadPairQuests, loadPlacement, loadQuests } from '@es/quests';
-import { hashPassword, playerIdFrom, signToken, verifyPassword } from '../auth';
+import { TOKEN_TTL_S, hashPassword, playerIdFrom, signToken, tokenClaims, verifyPassword } from '../auth';
 import { DAILY_BONUS_XP, type AttemptRepo, type UserRecord } from '../npc/attempts';
 import { budget } from '../npc/budget';
 import { allowAuth, limiter } from '../npc/ratelimit';
@@ -273,7 +273,14 @@ export function accountRoutes(repo: AttemptRepo) {
       if (!id) return reply.code(401).send({ error: 'unauthorized' });
       const u = await repo.ensureUser(id, (await repo.getUser(id))?.name ?? 'Guest');
       const gift = repo.name === 'postgres' ? await todayStreakGift(id).catch(() => null) : null;
-      return { ...(await profile(u)), quota: { turnsLeftToday: await budget.remainingFor(id), bonusTurns: await budget.bonusLeft(id) }, ...(gift ? { streakGift: gift } : {}) };
+      const p = await profile(u);
+      // an account's email only for its own sign-in (a bare ?playerId= must not read it; no email also tells
+      // the app its saved sign-in expired, so it signs out cleanly instead of failing at the street's door)
+      if (!req.authPlayerId) p.email = null;
+      // sliding sign-in: a token more than a day old is swapped for a fresh 30-day one at every visit
+      const c = req.authPlayerId ? tokenClaims(req.headers.authorization!.slice(7)) : null;
+      const renew = c && c.exp - Date.now() / 1000 < TOKEN_TTL_S - 24 * 3600 ? signToken(c.sub, Number(c.v ?? 0)) : undefined;
+      return { ...p, ...(renew ? { token: renew } : {}), quota: { turnsLeftToday: await budget.remainingFor(id), bonusTurns: await budget.bonusLeft(id) }, ...(gift ? { streakGift: gift } : {}) };
     });
 
     app.get('/placement', async () => loadPlacement().map(({ answer: _a, ...q }) => q));

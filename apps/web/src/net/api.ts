@@ -103,7 +103,7 @@ export const forgotPassword = (email: string, c: CaptchaAnswer) => post<{ ok: bo
 export const resetPassword = (email: string, code: string, password: string) => post<AuthResponse>('/auth/reset', { email, code, password });
 export const changePassword = (current: string, password: string) => post<{ token: string }>('/me/password', { current, password });
 export const changeName = (name: string) => post<{ name: string }>(`/me/name?playerId=${encodeURIComponent(getPlayerId())}`, { playerId: getPlayerId(), name });
-export const fetchMe = () => get<Profile & { quota: { turnsLeftToday: number; bonusTurns?: number }; streakGift?: { gems: number; ref: string } }>(`/me${q()}`);
+export const fetchMe = () => get<Profile & { /** a renewed sign-in token (the old one is over a day old) */ token?: string; quota: { turnsLeftToday: number; bonusTurns?: number }; streakGift?: { gems: number; ref: string } }>(`/me${q()}`);
 export const fetchPlacement = () => get<Omit<PlacementQuestion, 'answer'>[]>('/placement');
 export const submitPlacement = (answers: number[]) => post<{ correct: number; total: number; level: string }>(`/me/placement${q()}`, { answers });
 export const fetchVocab = () => get<VocabEntryDto[]>(`/me/vocab${q()}`);
