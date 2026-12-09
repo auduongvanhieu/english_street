@@ -1,0 +1,15 @@
+id: career-interview-01
+npc: advisor
+level: B1
+title: IT Job Interview Practice
+intro: Grace plays the interviewer for a junior IT job. Tell her about yourself, why you like IT and a problem you solved, then ask her a question.
+goals:
+  - { id: intro, desc: "Tell her about yourself in two or three sentences" }
+  - { id: why, desc: "Explain why you want to work in IT" }
+  - { id: example, desc: "Describe a problem you solved (what happened, what you did)" }
+  - { id: team, desc: "Say how you work in a team or how you keep learning" }
+  - { id: question, desc: "Ask the interviewer a question about the job" }
+target_vocab: [skills, problem, solve, team, learn, experience]
+target_phrases: ["I'm interested in IT because…", "Once, I had a problem with… so I…", "I learn by…", "Could you tell me more about…?"]
+max_turns: 12
+reward: { xp: 90, coins: 20 }

@@ -1,0 +1,15 @@
+id: it-firstday-01
+npc: techlead
+level: A2
+title: First Day in the IT Team
+intro: It is your first day in the IT team. Introduce yourself to Ken, ask what you will do today and ask about one rule of the office.
+goals:
+  - { id: greet, desc: "Say hello and introduce yourself" }
+  - { id: tasks, desc: "Ask what your tasks are today" }
+  - { id: password, desc: "Ask or answer a question about your password or laptop" }
+  - { id: rule, desc: "Ask about one office rule (breaks, help, lunch, screen…)" }
+  - { id: thanks, desc: "Thank Ken and say you are ready to start" }
+target_vocab: [laptop, password, team, task, set up]
+target_phrases: ["Nice to meet you, I'm the new…", "What should I do first?", "Could you help me set up…?", "Thanks, I'm ready to start."]
+max_turns: 12
+reward: { xp: 60, coins: 12 }

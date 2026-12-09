@@ -34,6 +34,7 @@ const ITEMS_LABEL: Record<AreaId, string> = {
   hospital: tk('🩺 Health words'),
   hotel: tk('🛏️ Hotel words'),
   sports: tk('🏅 Sports words'),
+  career: tk('💻 Work words'),
 };
 
 /** Shown only while the player stands at the area's guide board (scene/areas/GuideBoard.tsx). */

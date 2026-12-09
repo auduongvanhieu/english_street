@@ -1,6 +1,8 @@
 import {
   AREA_STEPS,
   BONUS_STEPS,
+  CAREER_STEPS,
+  isCareer,
   DAILY_BONUS,
   STORY_BONUS,
   STORY_STEPS,
@@ -90,6 +92,12 @@ export function applyEvent(st: JourneyState, name: string, props: Record<string,
   // area tasks (all open at once)
   const before = stampsOf(st);
   for (const s of AREA_STEPS) if (!st.done.includes(s.id) && bump(s, st.prog)) (st.done.push(s.id), done.push(s));
+  // careers: registering picks the job (only events after that count for its tasks)
+  if (name === 'career_register' && isCareer(props.job) && st.career !== props.job) {
+    st.career = props.job;
+    counted = true;
+  }
+  for (const s of CAREER_STEPS) if (s.job === st.career && !st.done.includes(s.id) && bump(s, st.prog)) (st.done.push(s.id), done.push(s));
   // one-off bonus tasks (install the app)
   for (const s of BONUS_STEPS) if (!st.done.includes(s.id) && bump(s, st.prog)) (st.done.push(s.id), done.push(s));
   const after = stampsOf(st);

@@ -49,6 +49,7 @@ const DAILY: Record<string, Text> = {
 };
 /** Area tasks: by the part after the area in the id. */
 const AREA: Record<string, Text> = {
+  register: { title: tk('Register for a career'), how: tk('Go to the career desk in the Career Centre, fill in the form and sign it.'), say: "I'd like to work in IT." },
   cards: { title: tk('Learn 5 words here'), how: tk('Tap things in this area to open 5 word cards.') },
   quiz: { title: tk('Pass the area quiz'), how: tk("Open the area guide and take the quiz.") },
   keeper: { title: tk('Help the zookeeper'), how: tk('Finish a conversation quest with the zookeeper.') },
@@ -94,12 +95,26 @@ const STORY: Record<string, Text> = {
   's8-night': { title: tk('Good night!'), how: tk('Go home to My room (or check in at the hotel) at the end of the day.'), say: 'Good night! See you tomorrow.' },
 };
 
+/** Career tasks (after registering at the Career Centre), by the part after "c-<job>-". */
+const CAREER: Record<string, Text> = {
+  helpdesk: { title: tk('Help desk: pass a round'), how: tk('In the Career desk panel, play Help desk and answer 3 of 5 colleagues well.'), say: 'Have you tried restarting it?' },
+  bug: { title: tk('Bug hunt: pass a round'), how: tk('In the Career desk panel, play Bug hunt and find 3 of 5 wrong words.'), say: "The Pay button doesn't work." },
+  standup: { title: tk('Stand-up: pass a round'), how: tk('In the Career desk panel, play Stand-up meeting and put 3 of 5 sentences in order.'), say: 'Yesterday I fixed two bugs.' },
+  words: { title: tk('Learn 8 work words'), how: tk('Open 8 word cards in the Career Centre guide (Work words).') },
+  firstday: { title: tk('First day in the IT team'), how: tk('Talk to Ken, the team lead in the IT office, and finish a conversation with him.'), say: 'What should I do first?' },
+  overtime: { title: tk('Busy week: pass 6 IT games'), how: tk('Pass 6 rounds of Help desk, Bug hunt or Stand-up meeting in all.') },
+  interview: { title: tk('Job interview'), how: tk('Talk to Grace at the career desk and finish a conversation with her: practise a job interview.'), say: "I'm interested in IT because I enjoy solving problems." },
+};
+
+// career and rank names (shared/journey.ts CAREER_INFO, CAREER_SOON, CAREER_RANKS), shown with t()
+void [tk('IT'), tk('Nurse'), tk('Chef'), tk('Designer'), tk('Teacher'), tk('Intern'), tk('Junior'), tk('Developer'), tk('Senior'), tk('Tech Lead')];
+
 const BONUS: Record<string, Text> = {
   'b-install-app': { title: tk('Install the game on your phone'), how: tk('Add English Street to your home screen, then open it from there.') },
 };
 
 export function stepText(s: JourneyStep): { title: string; how: string; say?: string } {
-  const pick = s.kind === 'bonus' ? BONUS[s.id] : s.kind === 'main' ? MAIN[s.id] : s.kind === 'daily' ? DAILY[s.id] : s.kind === 'story' ? STORY[s.id] : AREA[s.id.split('-').slice(2).join('-')];
+  const pick = s.kind === 'bonus' ? BONUS[s.id] : s.kind === 'main' ? MAIN[s.id] : s.kind === 'daily' ? DAILY[s.id] : s.kind === 'story' ? STORY[s.id] : s.kind === 'career' ? CAREER[s.id.split('-').slice(2).join('-')] : AREA[s.id.split('-').slice(2).join('-')];
   return pick ? { title: t(pick.title), how: t(pick.how), say: pick.say } : { title: s.id, how: '' };
 }
 export function areaName(a: AreaId | 'river') {

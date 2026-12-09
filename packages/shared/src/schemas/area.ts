@@ -6,7 +6,7 @@ import { CEFR_LEVELS } from '../constants';
  * packages/quests/content/areas/<id>.yaml (English, the source) and translations in
  * packages/quests/content/areas/i18n/<lang>.json (generated, see apps/api/scripts/i18n-translate.ts).
  */
-export const AREA_IDS = ['zoo', 'farm', 'restaurant', 'supermarket', 'home', 'school', 'clothes', 'cinema', 'station', 'hospital', 'hotel', 'sports'] as const;
+export const AREA_IDS = ['zoo', 'farm', 'restaurant', 'supermarket', 'home', 'school', 'clothes', 'cinema', 'station', 'hospital', 'hotel', 'sports', 'career'] as const;
 export type AreaId = (typeof AREA_IDS)[number];
 
 /**
@@ -26,6 +26,7 @@ export const AREA_INFO: Record<AreaId, { icon: string; name: string; short: stri
   hospital: { icon: '💊', name: 'City Hospital', short: 'Hospital', color: '#26a69a', level: 'A2–B1', topic: 'Body, illness and medicine' },
   hotel: { icon: '🏨', name: 'Riverside Hotel', short: 'Hotel', color: '#c0a062', level: 'A2–B1', topic: 'Hotels and booking' },
   sports: { icon: '⚽', name: 'Sunny Sports Park', short: 'Sports', color: '#43a047', level: 'A1–B1', topic: 'Sports and hobbies' },
+  career: { icon: '💼', name: 'Bright Future Career Centre', short: 'Careers', color: '#3f51b5', level: 'A2–B1', topic: 'Jobs and work: IT' },
 };
 export const AreaIdSchema = z.enum(AREA_IDS);
 

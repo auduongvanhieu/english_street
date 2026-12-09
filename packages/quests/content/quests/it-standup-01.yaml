@@ -1,0 +1,14 @@
+id: it-standup-01
+npc: techlead
+level: B1
+title: The Morning Stand-up
+intro: It is 9:30 and the team is having its stand-up meeting. Tell Ken what you did yesterday, what you will do today and if something is blocking you.
+goals:
+  - { id: yesterday, desc: "Say what you did yesterday (past simple)" }
+  - { id: today, desc: "Say what you will do today (will / going to)" }
+  - { id: blocker, desc: "Say if something is blocking you, or that nothing is" }
+  - { id: help, desc: "Ask for help or offer to help someone" }
+target_vocab: [yesterday, today, bug, test, blocked, fix]
+target_phrases: ["Yesterday I tested…", "Today I'm going to fix…", "I'm blocked by…", "Can anyone help me with…?"]
+max_turns: 10
+reward: { xp: 70, coins: 15 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AREA_STEPS, MAIN_STEPS, dailyFor, weekKey, weeklyFor, type JourneyState } from '@es/shared';
+import { AREA_STEPS, MAIN_STEPS, careerRank, dailyFor, weekKey, weeklyFor, type JourneyState } from '@es/shared';
 import { applyEvent, chapterOf, stampsOf, today } from './engine';
 
 const fresh = (daily: string[] = []): JourneyState => ({ done: [], prog: {}, day: '2026-11-06', daily, dailyDone: [], dailyProg: {}, dailyBonus: false, tracked: [] });
@@ -105,4 +105,26 @@ test('paying Sam at the supermarket till counts as talking to the grocer', () =>
   assert.ok(!applyEvent(st, 'shopping_done', { till: false }).done.some((s) => s.id === 'a-supermarket-grocer'));
   assert.ok(applyEvent(st, 'shopping_done', { till: true, correct: 4 }).done.some((s) => s.id === 'a-supermarket-grocer'));
   assert.ok(applyEvent(fresh(), 'quest_end', { npc: 'grocer', status: 'completed' }).done.some((s) => s.id === 'a-supermarket-grocer'));
+});
+
+test('career tasks appear only after registering for the job', () => {
+  const st = fresh();
+  // before registering, the IT games pay nothing and count nothing for the career
+  assert.ok(!applyEvent(st, 'career_it_helpdesk_done', { pass: true }).done.some((s) => s.kind === 'career'));
+  assert.equal(st.prog['c-it-helpdesk'], undefined);
+  const reg = applyEvent(st, 'career_register', { job: 'it' });
+  assert.equal(st.career, 'it');
+  assert.equal(reg.counted, true);
+  assert.ok(reg.done.some((s) => s.id === 'a-career-register'));
+  // a job that does not exist is ignored
+  applyEvent(st, 'career_register', { job: 'pilot' });
+  assert.equal(st.career, 'it');
+  assert.ok(!applyEvent(st, 'career_it_bug_done', { pass: false }).done.some((s) => s.id === 'c-it-bug'));
+  assert.ok(applyEvent(st, 'career_it_bug_done', { pass: true }).done.some((s) => s.id === 'c-it-bug'));
+  assert.ok(applyEvent(st, 'quest_end', { npc: 'techlead', status: 'completed' }).done.some((s) => s.id === 'c-it-firstday'));
+  assert.deepEqual(careerRank('it', st.done).name, 'Junior');
+  // overtime: 6 passed IT games in all (1 bug + 5 stand-ups)
+  for (let i = 0; i < 5; i++) applyEvent(st, 'career_it_standup_done', { pass: true });
+  assert.ok(st.done.includes('c-it-standup'));
+  assert.ok(st.done.includes('c-it-overtime'));
 });

@@ -1,0 +1,461 @@
+id: career
+title: Bright Future Career Centre
+intro: Welcome to the Career Centre! Register for a career at the career desk, learn the words of the job and work with the IT team — help desk, bug hunt and the morning stand-up.
+categories:
+  - { id: jobs, label: People at work }
+  - { id: computer, label: Computers and devices }
+  - { id: internet, label: Internet and files }
+  - { id: software, label: Software }
+  - { id: actions, label: What we do with computers }
+  - { id: work, label: Work and careers }
+groups:
+  - { id: register, label: At the career desk }
+  - { id: helpdesk, label: Help desk }
+  - { id: standup, label: The stand-up meeting }
+  - { id: email, label: Work emails }
+  - { id: interview, label: Job interviews }
+items:
+  - id: it-support
+    en: "IT support"
+    icon: 🎧
+    pos: noun
+    category: jobs
+    sentences:
+      - { en: "Call IT support if your computer is broken.", level: A1 }
+      - { en: "I work in IT support, so I help people with their computers every day.", level: A2 }
+  - id: developer
+    en: "developer"
+    plural: "developers"
+    icon: 👩‍💻
+    pos: noun
+    category: jobs
+    sentences:
+      - { en: "My brother is a developer.", level: A1 }
+      - { en: "The developers are building a new app for the hotel.", level: A2 }
+      - { en: "A good developer writes code that other people can read easily.", level: B1 }
+  - id: tester
+    en: "tester"
+    plural: "testers"
+    icon: 🔍
+    pos: noun
+    category: jobs
+    sentences:
+      - { en: "The tester found three bugs.", level: A1 }
+      - { en: "Testers check the app before the users see it.", level: A2 }
+  - id: team-lead
+    en: "team lead"
+    plural: "team leads"
+    icon: 🧑‍💼
+    pos: noun
+    category: jobs
+    sentences:
+      - { en: "Ken is our team lead.", level: A1 }
+      - { en: "Ask the team lead if you are not sure what to do next.", level: A2 }
+  - id: intern
+    en: "intern"
+    plural: "interns"
+    icon: 🧑‍🎓
+    pos: noun
+    category: jobs
+    sentences:
+      - { en: "I'm a new intern in the IT team.", level: A1 }
+      - { en: "The interns learn a lot in their first three months.", level: A2 }
+  - id: colleague
+    en: "colleague"
+    plural: "colleagues"
+    icon: 🤝
+    pos: noun
+    category: jobs
+    sentences:
+      - { en: "My colleagues are very friendly.", level: A1 }
+      - { en: "I asked a colleague to help me with the printer.", level: A2 }
+  - id: computer
+    en: "computer"
+    plural: "computers"
+    icon: 🖥️
+    pos: noun
+    category: computer
+    sentences:
+      - { en: "I use a computer at work.", level: A1 }
+      - { en: "My computer is very slow today.", level: A2 }
+  - id: laptop
+    en: "laptop"
+    plural: "laptops"
+    icon: 💻
+    pos: noun
+    category: computer
+    sentences:
+      - { en: "This is your new laptop.", level: A1 }
+      - { en: "Don't leave your laptop in the car.", level: A2 }
+  - id: keyboard
+    en: "keyboard"
+    plural: "keyboards"
+    icon: ⌨️
+    pos: noun
+    category: computer
+    sentences:
+      - { en: "The keyboard is next to the screen.", level: A1 }
+      - { en: "Some keys on my keyboard don't work.", level: A2 }
+  - id: mouse
+    en: "mouse"
+    plural: "mice"
+    icon: 🖱️
+    pos: noun
+    category: computer
+    sentences:
+      - { en: "Click with the mouse.", level: A1 }
+      - { en: "My mouse stopped working, so I changed the battery.", level: A2 }
+  - id: screen
+    en: "screen"
+    plural: "screens"
+    icon: 🖥️
+    pos: noun
+    category: computer
+    sentences:
+      - { en: "Look at the screen.", level: A1 }
+      - { en: "Lock your screen when you leave your desk.", level: A2 }
+  - id: printer
+    en: "printer"
+    plural: "printers"
+    icon: 🖨️
+    pos: noun
+    category: computer
+    sentences:
+      - { en: "The printer is out of paper.", level: A1 }
+      - { en: "The printer isn't connected to the network.", level: A2 }
+  - id: headset
+    en: "headset"
+    plural: "headsets"
+    icon: 🎧
+    pos: noun
+    category: computer
+    sentences:
+      - { en: "Put on your headset for the call.", level: A1 }
+      - { en: "I can't hear you. Is your headset plugged in?", level: A2 }
+  - id: charger
+    en: "charger"
+    plural: "chargers"
+    icon: 🔌
+    pos: noun
+    category: computer
+    sentences:
+      - { en: "Where is my charger?", level: A1 }
+      - { en: "My laptop battery is low. Can I borrow your charger?", level: A2 }
+  - id: server
+    en: "server"
+    plural: "servers"
+    icon: 🗄️
+    pos: noun
+    category: computer
+    sentences:
+      - { en: "The servers are in this room.", level: A1 }
+      - { en: "The website is down because the server stopped.", level: A2 }
+  - id: wifi
+    en: "Wi-Fi"
+    icon: 📶
+    pos: noun
+    category: internet
+    sentences:
+      - { en: "Is there Wi-Fi here?", level: A1 }
+      - { en: "The Wi-Fi is slow in the meeting room.", level: A2 }
+  - id: password
+    en: "password"
+    plural: "passwords"
+    icon: 🔑
+    pos: noun
+    category: internet
+    sentences:
+      - { en: "I forgot my password.", level: A1 }
+      - { en: "Never share your password with anyone.", level: A2 }
+      - { en: "A strong password has at least twelve letters, numbers and symbols.", level: B1 }
+  - id: email
+    en: "email"
+    plural: "emails"
+    icon: 📧
+    pos: noun
+    category: internet
+    sentences:
+      - { en: "Send me an email.", level: A1 }
+      - { en: "I got an email from the team lead this morning.", level: A2 }
+  - id: website
+    en: "website"
+    plural: "websites"
+    icon: 🌐
+    pos: noun
+    category: internet
+    sentences:
+      - { en: "The hotel has a new website.", level: A1 }
+      - { en: "The website doesn't open on my phone.", level: A2 }
+  - id: app
+    en: "app"
+    plural: "apps"
+    icon: 📱
+    pos: noun
+    category: internet
+    sentences:
+      - { en: "Download the app.", level: A1 }
+      - { en: "We are making an app for the bus timetable.", level: A2 }
+  - id: file
+    en: "file"
+    plural: "files"
+    icon: 📄
+    pos: noun
+    category: internet
+    sentences:
+      - { en: "Open the file.", level: A1 }
+      - { en: "I saved the file in the team folder.", level: A2 }
+  - id: folder
+    en: "folder"
+    plural: "folders"
+    icon: 📁
+    pos: noun
+    category: internet
+    sentences:
+      - { en: "Put the photos in this folder.", level: A1 }
+      - { en: "I can't find the folder with the reports.", level: A2 }
+  - id: network
+    en: "network"
+    plural: "networks"
+    icon: 🔗
+    pos: noun
+    category: internet
+    sentences:
+      - { en: "Connect to the office network.", level: A1 }
+      - { en: "The network is down, so nobody can send emails.", level: A2 }
+  - id: bug
+    en: "bug"
+    plural: "bugs"
+    icon: 🐞
+    pos: noun
+    category: software
+    sentences:
+      - { en: "There is a bug in the app.", level: A1 }
+      - { en: "The tester found a bug: the Pay button does nothing.", level: A2 }
+      - { en: "Please write a clear bug report with the steps to repeat the problem.", level: B1 }
+  - id: code
+    en: "code"
+    icon: 👨‍💻
+    pos: noun
+    category: software
+    sentences:
+      - { en: "I write code.", level: A1 }
+      - { en: "Ken checked my code and found a small mistake.", level: A2 }
+  - id: update
+    en: "update"
+    plural: "updates"
+    icon: 🔄
+    pos: noun
+    category: software
+    sentences:
+      - { en: "Install the update.", level: A1 }
+      - { en: "The update will take ten minutes, so save your work first.", level: A2 }
+  - id: backup
+    en: "backup"
+    plural: "backups"
+    icon: 💾
+    pos: noun
+    category: software
+    sentences:
+      - { en: "Make a backup.", level: A1 }
+      - { en: "We make a backup of all the files every night.", level: A2 }
+  - id: error-message
+    en: "error message"
+    plural: "error messages"
+    icon: ⚠️
+    pos: noun
+    category: software
+    sentences:
+      - { en: "I see an error message.", level: A1 }
+      - { en: "What does the error message say exactly?", level: A2 }
+  - id: database
+    en: "database"
+    plural: "databases"
+    icon: 🗃️
+    pos: noun
+    category: software
+    sentences:
+      - { en: "The names are in the database.", level: A1 }
+      - { en: "The database keeps all the hotel bookings.", level: A2 }
+  - id: log-in
+    en: "log in"
+    icon: 🔓
+    pos: verb
+    category: actions
+    sentences:
+      - { en: "Log in with your name.", level: A1 }
+      - { en: "I can't log in. It says my password is wrong.", level: A2 }
+  - id: restart
+    en: "restart"
+    icon: 🔁
+    pos: verb
+    category: actions
+    sentences:
+      - { en: "Restart your computer.", level: A1 }
+      - { en: "Did you try to restart it? It often fixes the problem.", level: A2 }
+  - id: install
+    en: "install"
+    icon: ⬇️
+    pos: verb
+    category: actions
+    sentences:
+      - { en: "Install the app.", level: A1 }
+      - { en: "I installed the new program yesterday.", level: A2 }
+  - id: fix
+    en: "fix"
+    icon: 🔧
+    pos: verb
+    category: actions
+    sentences:
+      - { en: "Can you fix it?", level: A1 }
+      - { en: "I fixed the bug in five minutes.", level: A2 }
+  - id: test
+    en: "test"
+    icon: ✅
+    pos: verb
+    category: actions
+    sentences:
+      - { en: "Test the page on your phone.", level: A1 }
+      - { en: "We test every new feature before we share it.", level: A2 }
+  - id: save
+    en: "save"
+    icon: 💾
+    pos: verb
+    category: actions
+    sentences:
+      - { en: "Save your work.", level: A1 }
+      - { en: "I didn't save the file and lost an hour of work.", level: A2 }
+  - id: share
+    en: "share"
+    icon: 📤
+    pos: verb
+    category: actions
+    sentences:
+      - { en: "Share the file with me.", level: A1 }
+      - { en: "Can you share your screen in the meeting?", level: A2 }
+  - id: meeting
+    en: "meeting"
+    plural: "meetings"
+    icon: 👥
+    pos: noun
+    category: work
+    sentences:
+      - { en: "We have a meeting at ten.", level: A1 }
+      - { en: "The meeting was short and useful.", level: A2 }
+  - id: stand-up
+    en: "stand-up"
+    plural: "stand-ups"
+    icon: 🗣️
+    pos: noun
+    category: work
+    sentences:
+      - { en: "The stand-up is at 9:30.", level: A1 }
+      - { en: "In the stand-up, I say what I did yesterday and what I will do today.", level: A2 }
+  - id: deadline
+    en: "deadline"
+    plural: "deadlines"
+    icon: ⏰
+    pos: noun
+    category: work
+    sentences:
+      - { en: "The deadline is Friday.", level: A1 }
+      - { en: "We need more time; can we move the deadline?", level: A2 }
+  - id: task
+    en: "task"
+    plural: "tasks"
+    icon: 📝
+    pos: noun
+    category: work
+    sentences:
+      - { en: "This is your first task.", level: A1 }
+      - { en: "I finished two tasks this morning.", level: A2 }
+  - id: cv
+    en: "CV"
+    plural: "CVs"
+    icon: 📃
+    pos: noun
+    category: work
+    sentences:
+      - { en: "Send us your CV.", level: A1 }
+      - { en: "My CV shows my skills and my experience.", level: A2 }
+  - id: interview
+    en: "interview"
+    plural: "interviews"
+    icon: 💼
+    pos: noun
+    category: work
+    sentences:
+      - { en: "I have a job interview tomorrow.", level: A1 }
+      - { en: "In the interview, they asked me about a problem I solved.", level: A2 }
+  - id: skill
+    en: "skill"
+    plural: "skills"
+    icon: ⭐
+    pos: noun
+    category: work
+    sentences:
+      - { en: "What are your skills?", level: A1 }
+      - { en: "Problem solving is an important skill in IT.", level: A2 }
+phrases:
+  - { en: "I'd like to register for a career in IT.", level: A2, group: register }
+  - { en: "I'm good at computers and I like solving problems.", level: A2, group: register }
+  - { en: "What does an IT support person do?", level: A2, group: register }
+  - { en: "Which skills do I need for this job?", level: B1, group: register }
+  - { en: "What seems to be the problem?", level: A2, group: helpdesk }
+  - { en: "When did it start?", level: A1, group: helpdesk }
+  - { en: "Have you tried restarting your computer?", level: A2, group: helpdesk }
+  - { en: "Can you read me the error message?", level: A2, group: helpdesk }
+  - { en: "First, click Settings. Then choose Wi-Fi.", level: A2, group: helpdesk }
+  - { en: "Does it work now?", level: A1, group: helpdesk }
+  - { en: "Yesterday I tested the booking page.", level: A2, group: standup }
+  - { en: "Today I'm going to fix the login bug.", level: B1, group: standup }
+  - { en: "I'm blocked: I can't access the server.", level: B1, group: standup }
+  - { en: "Nothing is blocking me.", level: A2, group: standup }
+  - { en: "Hi Ken, I'm writing about the printer on the second floor.", level: A2, group: email }
+  - { en: "Could you send me the file, please?", level: A2, group: email }
+  - { en: "Please find the report attached.", level: B1, group: email }
+  - { en: "Best regards,", level: A2, group: email }
+  - { en: "Tell me about yourself.", level: A2, group: interview }
+  - { en: "I'm interested in IT because I enjoy solving problems.", level: B1, group: interview }
+  - { en: "Once, our Wi-Fi stopped working, so I restarted the router.", level: B1, group: interview }
+  - { en: "Could you tell me more about the team?", level: B1, group: interview }
+quiz:
+  - id: forgot-password
+    question: "You forgot your password. What do you say to IT support?"
+    options: ["I can't log in. I forgot my password.", "My password is very beautiful.", "I want to delete my password.", "Give me your password."]
+    answer: 0
+    level: A2
+  - id: bug-meaning
+    question: "A bug is…"
+    options: ["a mistake in a program", "a new computer", "a kind of keyboard", "a fast network"]
+    answer: 0
+    level: A1
+  - id: standup-yesterday
+    question: "In a stand-up, which sentence is about yesterday?"
+    options: ["Yesterday I fixed the Pay button.", "Today I will test the app.", "I'm going to write the report.", "Tomorrow is the deadline."]
+    answer: 0
+    level: A2
+  - id: backup
+    question: "Why do we make a backup?"
+    options: ["So we don't lose our files", "To make the computer faster", "To print a document", "To change the password"]
+    answer: 0
+    level: A2
+  - id: polite-help
+    question: "Which is the most polite way to ask a colleague for help?"
+    options: ["Help me now!", "Could you help me with the printer, please?", "You fix it.", "Printer. Broken."]
+    answer: 1
+    level: A2
+  - id: restart-first
+    question: "A colleague's computer is frozen. What do you say first?"
+    options: ["Have you tried restarting it?", "Buy a new computer.", "Send me your password.", "Let's have lunch."]
+    answer: 0
+    level: A2
+  - id: lock-screen
+    question: "You leave your desk for lunch. What should you do?"
+    options: ["Lock your screen", "Turn off the Wi-Fi", "Delete your files", "Unplug the server"]
+    answer: 0
+    level: A2
+  - id: email-end
+    question: "How do you end a work email?"
+    options: ["Best regards,", "Bye bye bye!", "See ya, dude", "The end."]
+    answer: 0
+    level: A2

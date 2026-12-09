@@ -14,6 +14,10 @@ import { useProfile } from '../store/profile';
 import { useLang, useT } from '../i18n';
 import { ERROR_TEXT } from '../net/api';
 import { usePay } from '../store/pay';
+import { useArea } from '../store/area';
+
+/** NPCs whose area activity (the area guide's first tab) is the main thing to do with them. */
+const DESK_NPCS: Record<string, string> = { advisor: '💼', techlead: '💻' };
 
 export function NpcPanel() {
   const id = useGame((s) => s.panelNpc);
@@ -89,6 +93,12 @@ function Menu({ npcId, greeting, quests, pairQuests, playerName }: { npcId: stri
   return (
     <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
       <p className="mb-4 rounded-xl bg-blue-50 px-4 py-3 text-blue-900" dir="ltr">“{greeting}”</p>
+      {DESK_NPCS[npcId] ? (
+        <button type="button" onClick={() => (closePanel(), useArea.getState().setPanel(true, 'activity'))} className="mb-4 flex min-h-12 w-full items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-start text-sm font-semibold text-white">
+          <span className="text-xl">{DESK_NPCS[npcId]}</span>
+          {npcId === 'advisor' ? t('Career desk: register for a job') : t('Work with the IT team: help desk, bug hunt, stand-up')}
+        </button>
+      ) : null}
       <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{t('Quests')}</h3>
       <ul className="space-y-2">
         {quests.map((q) => (

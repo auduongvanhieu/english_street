@@ -1,0 +1,14 @@
+id: it-helpdesk-01
+npc: techlead
+level: A2
+title: A Problem at the Help Desk
+intro: Ken plays a colleague whose computer has a problem. Find out what is wrong by asking questions, then give clear steps to fix it.
+goals:
+  - { id: greet, desc: "Greet the colleague and ask what the problem is" }
+  - { id: questions, desc: "Ask two questions to find out more (when, what message, which program…)" }
+  - { id: steps, desc: "Give two clear steps to fix it (First… Then…)" }
+  - { id: check, desc: "Check that it works now and say goodbye politely" }
+target_vocab: [restart, password, error message, connect, Wi-Fi, printer]
+target_phrases: ["What seems to be the problem?", "When did it start?", "First, restart your computer. Then…", "Does it work now?"]
+max_turns: 12
+reward: { xp: 60, coins: 12 }

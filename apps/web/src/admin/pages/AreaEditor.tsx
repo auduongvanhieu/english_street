@@ -19,6 +19,7 @@ const AREA_TITLE: Record<AreaId, [string, string, string]> = {
   hospital: ['Bệnh viện & nhà thuốc', 'City Hospital', '💊'],
   hotel: ['Khách sạn', 'Riverside Hotel', '🏨'],
   sports: ['Công viên thể thao', 'Sunny Sports Park', '⚽'],
+  career: ['Trung tâm nghề nghiệp', 'Bright Future Career Centre', '💼'],
 };
 
 export function AreaEditor({ id }: { id: AreaId }) {

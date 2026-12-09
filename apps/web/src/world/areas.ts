@@ -88,6 +88,8 @@ export const AREAS: AreaDef[] = [
   def('hotel', 'south', -166, -110, -138, 5, -128),
   def('sports', 'south', 50, 106, 78, 6, 78),
   def('hospital', 'south', 110, 166, 138, 5, 140),
+  // between the two footbridges
+  def('career', 'south', -28, 28, 0, 5, 9),
 ];
 export const areaById = (id: AreaId) => AREAS.find((a) => a.id === id)!;
 

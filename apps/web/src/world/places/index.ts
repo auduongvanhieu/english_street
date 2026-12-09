@@ -9,3 +9,4 @@ import './hotel';
 import './hotelFloors';
 import './sports';
 import './river';
+import './career';

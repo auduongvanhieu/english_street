@@ -1,0 +1,14 @@
+id: career-choose-01
+npc: advisor
+level: A2
+title: Which Job Is Right for Me?
+intro: Talk to Grace about what you like and what you are good at, and find out what people in IT do every day.
+goals:
+  - { id: likes, desc: "Say what you like doing (I like… / I'm good at…)" }
+  - { id: ask, desc: "Ask what people in IT do every day" }
+  - { id: skills, desc: "Ask which skills you need for IT" }
+  - { id: decide, desc: "Say which job you want to try and why" }
+target_vocab: [career, skills, computer, problem solving, team]
+target_phrases: ["I'm good at…", "What does an IT support person do?", "Which skills do I need?", "I'd like to try… because…"]
+max_turns: 10
+reward: { xp: 50, coins: 10 }

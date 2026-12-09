@@ -57,6 +57,7 @@ const SCENES: Record<AreaId, LazyExoticComponent<ComponentType>> = {
   hospital: lazy(() => import('./places/Hospital')),
   hotel: lazy(() => import('./places/Hotel')),
   sports: lazy(() => import('./places/Sports')),
+  career: lazy(() => import('./places/Career')),
 };
 
 const gateLabel = (ids: AreaId[], dir: -1 | 1) => (dir < 0 ? '← ' : '') + ids.map((id) => areaById(id).name).join(' · ') + (dir > 0 ? ' →' : '');
@@ -110,7 +111,7 @@ export function Areas() {
       {/* signposts at both ends of each bridge */}
       {[-1, 1].map((s) => (
         <group key={s}>
-          <Sign x={s * (BRIDGE_X + 1.9)} z={15.6} text="Bridge → South Bank" sub={s < 0 ? `${areaById('station').name} · ${areaById('hotel').name}` : `${areaById('sports').name} · ${areaById('hospital').name}`} color="#2f6b8a" />
+          <Sign x={s * (BRIDGE_X + 1.9)} z={15.6} text="Bridge → South Bank" sub={s < 0 ? `${areaById('career').name} · ${areaById('station').name} · ${areaById('hotel').name}` : `${areaById('career').name} · ${areaById('sports').name} · ${areaById('hospital').name}`} color="#2f6b8a" />
           <Sign x={s * (BRIDGE_X + 1.9)} z={SOUTH_MIN_Z + 1.4} rot={Math.PI} text="Bridge → Main Street" color="#2f6b8a" />
         </group>
       ))}

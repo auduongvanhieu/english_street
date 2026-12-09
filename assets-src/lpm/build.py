@@ -44,6 +44,7 @@ GATES = {
     "cinema_kit": ("static-prop", 700),
     "train_interior": ("environment-module", 3000),
     "clinic_kit": ("environment-module", 1200),
+    "office_kit": ("environment-module", 1400),
     "home_kit": ("environment-module", 3000),
     "beach_kit": ("environment-module", 3000),
     "mountain_kit": ("environment-module", 2600),
@@ -54,7 +55,7 @@ GATES = {
     "farm_garden": ("static-prop", 2000),
     "farm_land": ("environment-module", 2000),
 }
-FLOATING = {"bird", "boat", "farm_kit", "bus_interior", "river_kit", "kitchen_kit", "train_interior", "clinic_kit", "home_kit", "riverside_kit", "oldtown_kit"}  # farm_kit: the windmill sails pivot on their axle
+FLOATING = {"bird", "boat", "farm_kit", "bus_interior", "river_kit", "kitchen_kit", "train_interior", "clinic_kit", "home_kit", "riverside_kit", "oldtown_kit", "office_kit"}  # farm_kit: the windmill sails pivot on their axle
 
 
 def blender_env() -> dict:

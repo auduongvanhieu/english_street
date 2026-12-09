@@ -17,4 +17,5 @@ export const ACTIVITIES: Partial<Record<AreaId, { label: string; C: Activity }>>
   hospital: { label: tk('💊 Pharmacy'), C: lazy(() => import('./Hospital')) },
   hotel: { label: tk('🛎️ Front desk'), C: lazy(() => import('./Hotel')) },
   sports: { label: tk('🏃 Mini games'), C: lazy(() => import('./Sports')) },
+  career: { label: tk('💼 Career desk'), C: lazy(() => import('./Career')) },
 };

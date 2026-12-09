@@ -34,7 +34,7 @@ export function NextStepChip({ touch }: { touch: boolean }) {
       </span>
         <span className="min-w-0 flex-1">
         {/* phones: one small line (the title only) so it does not cover the street */}
-        <div className={`text-[10px] font-semibold uppercase tracking-wide text-amber-600 ${touch ? 'hidden' : ''}`}>{step.kind === 'main' ? t('Journey') : step.area ? `${step.area === 'river' ? '🚣' : AREA_INFO[step.area].icon} ${t('Passport')}` : t('Today')}</div>
+        <div className={`text-[10px] font-semibold uppercase tracking-wide text-amber-600 ${touch ? 'hidden' : ''}`}>{step.kind === 'main' ? t('Journey') : step.kind === 'career' ? `💼 ${t('Career')}` : step.area ? `${step.area === 'river' ? '🚣' : AREA_INFO[step.area].icon} ${t('Passport')}` : t('Today')}</div>
         <div className={`truncate font-semibold ${touch ? 'text-xs' : 'text-sm'}`}>
           {tx.title}
           {need > 1 ? <span className="ml-1 font-normal text-gray-500">{`${Math.min(prog, need)}/${need}`}</span> : null}

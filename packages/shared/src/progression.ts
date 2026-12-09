@@ -31,6 +31,7 @@ export const BADGES = [
   { id: 'first-aider', name: 'First Aider', desc: 'Learn 15 words at City Hospital and pass a hospital quiz', icon: '💊' },
   { id: 'hotel-pro', name: 'Hotel Pro', desc: 'Learn 15 words at Riverside Hotel and pass a hotel quiz', icon: '🏨' },
   { id: 'sports-star', name: 'Sports Star', desc: 'Learn 15 words at Sunny Sports Park and pass a sports quiz', icon: '⚽' },
+  { id: 'career-ready', name: 'Career Ready', desc: 'Learn 15 words at the Career Centre and pass a game or quiz there', icon: '💼' },
 ] as const;
 export type BadgeId = (typeof BADGES)[number]['id'];
 /** Word cards to open in an area for its badge (with a passed quiz). */
@@ -48,6 +49,7 @@ export const AREA_BADGE = {
   hospital: 'first-aider',
   hotel: 'hotel-pro',
   sports: 'sports-star',
+  career: 'career-ready',
 } as const;
 
 /** @deprecated kept as an alias: the avatar is now a full character look (see avatar.ts). */
