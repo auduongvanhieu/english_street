@@ -86,6 +86,8 @@ const AREA: Record<string, Text> = {
 /** "A day in English Street": morning to night. */
 const STORY: Record<string, Text> = {
   's1-morning': { title: tk('Good morning!'), how: tk('Start your day at the café: say good morning to Maya, the barista.'), say: 'Good morning! A coffee, please.' },
+  's2-work-it': { title: tk('The bus to work'), how: tk('Take a bus from any bus stop to the Career Centre, where the IT team works.'), say: 'Does this bus go to the Career Centre?' },
+  's2-work-nurse': { title: tk('The bus to work'), how: tk('Take a bus from any bus stop to City Hospital, where you work as a nurse.'), say: 'Does this bus go to the hospital?' },
   's2-bus': { title: tk('The bus to school'), how: tk('Take a bus from any bus stop to Maple School.'), say: 'Does this bus go to the school?' },
   's3-class': { title: tk('Lesson time'), how: tk('Sit in the classroom when the bell rings, listen and answer the questions.'), say: 'Can I answer, please?' },
   's4-lunch': { title: tk('Lunch break'), how: tk('Have lunch at the restaurant: sit down and order a meal.'), say: "I'd like the soup of the day, please." },
@@ -104,17 +106,25 @@ const CAREER: Record<string, Text> = {
   firstday: { title: tk('First day in the IT team'), how: tk('Talk to Ken, the team lead in the IT office, and finish a conversation with him.'), say: 'What should I do first?' },
   overtime: { title: tk('Busy week: pass 6 IT games'), how: tk('Pass 6 rounds of Help desk, Bug hunt or Stand-up meeting in all.') },
   interview: { title: tk('Job interview'), how: tk('Talk to Grace at the career desk and finish a conversation with her: practise a job interview.'), say: "I'm interested in IT because I enjoy solving problems." },
+  // 🩺 nurse (full ids: the parts after "c-<job>-" are the same as IT's)
+  'c-nurse-ward': { title: tk('Ward round: pass a round'), how: tk('In the Career desk panel (Nurse), play Ward round and answer 3 of 5 patients well.'), say: 'On a scale of 0 to 10, how bad is the pain?' },
+  'c-nurse-chart': { title: tk('Patient chart: pass a round'), how: tk('In the Career desk panel (Nurse), play Patient chart and find 3 of 5 wrong words.'), say: 'She is allergic to penicillin.' },
+  'c-nurse-handover': { title: tk('Shift handover: pass a round'), how: tk('In the Career desk panel (Nurse), play Shift handover and put 3 of 5 sentences in order.'), say: 'He needs his tablets at two.' },
+  'c-nurse-words': { title: tk('Learn 8 hospital words'), how: tk('Open 8 word cards in the City Hospital guide.') },
+  'c-nurse-firstday': { title: tk('First shift on the ward'), how: tk('Talk to Amara, the head nurse at City Hospital, and finish a conversation with her.'), say: "Hi, I'm the new nurse." },
+  'c-nurse-overtime': { title: tk('Busy week: pass 6 nurse games'), how: tk('Pass 6 rounds of Ward round, Patient chart or Shift handover in all.') },
+  'c-nurse-interview': { title: tk('Nurse job interview'), how: tk('Talk to Grace at the career desk and practise the nurse job interview with her.'), say: 'I want to be a nurse because I like caring for people.' },
 };
 
 // career and rank names (shared/journey.ts CAREER_INFO, CAREER_SOON, CAREER_RANKS), shown with t()
-void [tk('IT'), tk('Nurse'), tk('Chef'), tk('Designer'), tk('Teacher'), tk('Intern'), tk('Junior'), tk('Developer'), tk('Senior'), tk('Tech Lead')];
+void [tk('IT'), tk('Nurse'), tk('Chef'), tk('Designer'), tk('Teacher'), tk('Intern'), tk('Junior'), tk('Developer'), tk('Senior'), tk('Tech Lead'), tk('Student Nurse'), tk('Junior Nurse'), tk('Staff Nurse'), tk('Senior Nurse'), tk('Head Nurse'), tk('Talk to Ken, the team lead'), tk('Talk to Amara, the head nurse'), tk('Another job')];
 
 const BONUS: Record<string, Text> = {
   'b-install-app': { title: tk('Install the game on your phone'), how: tk('Add English Street to your home screen, then open it from there.') },
 };
 
 export function stepText(s: JourneyStep): { title: string; how: string; say?: string } {
-  const pick = s.kind === 'bonus' ? BONUS[s.id] : s.kind === 'main' ? MAIN[s.id] : s.kind === 'daily' ? DAILY[s.id] : s.kind === 'story' ? STORY[s.id] : s.kind === 'career' ? CAREER[s.id.split('-').slice(2).join('-')] : AREA[s.id.split('-').slice(2).join('-')];
+  const pick = s.kind === 'bonus' ? BONUS[s.id] : s.kind === 'main' ? MAIN[s.id] : s.kind === 'daily' ? DAILY[s.id] : s.kind === 'story' ? STORY[s.id] : s.kind === 'career' ? (CAREER[s.id] ?? CAREER[s.id.split('-').slice(2).join('-')]) : AREA[s.id.split('-').slice(2).join('-')];
   return pick ? { title: t(pick.title), how: t(pick.how), say: pick.say } : { title: s.id, how: '' };
 }
 export function areaName(a: AreaId | 'river') {

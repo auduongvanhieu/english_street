@@ -128,3 +128,34 @@ test('career tasks appear only after registering for the job', () => {
   assert.ok(st.done.includes('c-it-standup'));
   assert.ok(st.done.includes('c-it-overtime'));
 });
+
+test('a second job (nurse): both jobs count, each with its own ranks and interview', () => {
+  const st = fresh();
+  applyEvent(st, 'career_register', { job: 'it' });
+  assert.ok(!applyEvent(st, 'career_nurse_ward_done', { pass: true }).done.some((s) => s.kind === 'career'));
+  const reg = applyEvent(st, 'career_register', { job: 'nurse' });
+  assert.equal(reg.counted, true);
+  assert.equal(st.career, 'nurse');
+  assert.deepEqual(st.careers, ['it', 'nurse']);
+  assert.ok(applyEvent(st, 'career_nurse_ward_done', { pass: true }).done.some((s) => s.id === 'c-nurse-ward'));
+  // IT still counts after switching
+  assert.ok(applyEvent(st, 'career_it_bug_done', { pass: true }).done.some((s) => s.id === 'c-it-bug'));
+  assert.ok(applyEvent(st, 'quest_end', { npc: 'nurse', status: 'completed' }).done.some((s) => s.id === 'c-nurse-firstday'));
+  assert.equal(careerRank('nurse', st.done).name, 'Junior Nurse');
+  // each interview is its own quest with Grace
+  const r = applyEvent(st, 'quest_end', { npc: 'advisor', questId: 'career-nurse-interview-01', status: 'completed' });
+  assert.ok(r.done.some((s) => s.id === 'c-nurse-interview'));
+  assert.ok(!r.done.some((s) => s.id === 'c-it-interview'));
+  // hospital word cards count for the nurse
+  for (let i = 0; i < 8; i++) applyEvent(st, 'word_card_open', { area: 'hospital' });
+  assert.ok(st.done.includes('c-nurse-words'));
+});
+
+test('with a job, the 8:00 bus of the day goes to work, not to school', () => {
+  const st = fresh();
+  applyEvent(st, 'npc_open', { npc: 'barista' });
+  applyEvent(st, 'career_register', { job: 'nurse' });
+  assert.equal(applyEvent(st, 'bus_ride', { to: 'school' }).done.length, 0);
+  assert.ok(applyEvent(st, 'bus_ride', { to: 'hospital' }).done.some((s) => s.id === 's2-work-nurse'));
+  assert.equal(st.story, 2);
+});

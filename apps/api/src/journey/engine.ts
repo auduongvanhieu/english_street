@@ -2,10 +2,11 @@ import {
   AREA_STEPS,
   BONUS_STEPS,
   CAREER_STEPS,
+  careersOf,
   isCareer,
   DAILY_BONUS,
   STORY_BONUS,
-  STORY_STEPS,
+  storySteps,
   DAILY_POOL,
   DAILY_SKILLS,
   INVITEE_BONUS,
@@ -92,12 +93,17 @@ export function applyEvent(st: JourneyState, name: string, props: Record<string,
   // area tasks (all open at once)
   const before = stampsOf(st);
   for (const s of AREA_STEPS) if (!st.done.includes(s.id) && bump(s, st.prog)) (st.done.push(s.id), done.push(s));
-  // careers: registering picks the job (only events after that count for its tasks)
-  if (name === 'career_register' && isCareer(props.job) && st.career !== props.job) {
-    st.career = props.job;
-    counted = true;
+  // careers: registering adds the job (only events after that count for its tasks) and makes it the current one
+  if (name === 'career_register' && isCareer(props.job)) {
+    const jobs = careersOf(st);
+    if (!jobs.includes(props.job) || st.career !== props.job) {
+      st.careers = [...new Set([...jobs, props.job])];
+      st.career = props.job;
+      counted = true;
+    }
   }
-  for (const s of CAREER_STEPS) if (s.job === st.career && !st.done.includes(s.id) && bump(s, st.prog)) (st.done.push(s.id), done.push(s));
+  const jobs = careersOf(st);
+  for (const s of CAREER_STEPS) if (s.job && jobs.includes(s.job) && !st.done.includes(s.id) && bump(s, st.prog)) (st.done.push(s.id), done.push(s));
   // one-off bonus tasks (install the app)
   for (const s of BONUS_STEPS) if (!st.done.includes(s.id) && bump(s, st.prog)) (st.done.push(s.id), done.push(s));
   const after = stampsOf(st);
@@ -118,13 +124,14 @@ export function applyEvent(st: JourneyState, name: string, props: Record<string,
   }
   // a day in English Street: only the next step counts
   const si = st.story ?? 0;
-  const next = STORY_STEPS[si];
+  const story = storySteps(st);
+  const next = story[si];
   if (next && goalMatches(next.goal, name, props)) {
     st.story = si + 1;
     done.push(next);
   }
   let storyBonus = false;
-  if ((st.story ?? 0) >= STORY_STEPS.length && !st.storyBonus) {
+  if ((st.story ?? 0) >= story.length && !st.storyBonus) {
     st.storyBonus = true;
     storyBonus = true;
   }

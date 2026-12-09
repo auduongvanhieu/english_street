@@ -315,13 +315,15 @@ a lazy tab (`apps/web/src/ui/area/activities/`).
 | 💊 City Hospital | south, x 110…166 | pharmacy: symptoms → medicine → dosage, body parts | Dr. Rivera (`pharmacist`) |
 | 🏨 Riverside Hotel | south, x −166…−110 | take a phone booking, be a polite guest | Mia (`receptionist`) |
 | ⚽ Sunny Sports Park | south, x 50…106 | coach says (commands), which sport; moves to the hall when it really rains | Coach Max (`coach`) |
-| 💼 Bright Future Career Centre | south, x −28…28 (between the bridges) | register for a career; IT: help desk, bug hunt, stand-up | Grace (`advisor`), Ken (`techlead`) |
+| 💼 Bright Future Career Centre | south, x −28…28 (between the bridges) | register for a career; IT: help desk, bug hunt, stand-up; nurse: ward round, patient chart, shift handover | Grace (`advisor`), Ken (`techlead`); Amara (`nurse`) at City Hospital |
 
 - Activities report with `POST /me/area-quiz` (same cap and badge rule as the quizzes); every area has a badge.
 - Each area has 2–3 quests and a pair quest. Daily quests are picked around the player's level; the bus panel and
   map suggest areas for the player's level.
-- Careers: registering at the Career Centre (`career_register {job}`) saves `journey.career`; that job's
-  `CAREER_STEPS` (`packages/shared/src/journey.ts`) then count and show in the passport with a rank (Intern →
-  Tech Lead). IT is the first job; add a job to `CAREERS`, its steps and games to open another one.
+- Careers: registering at the Career Centre (`career_register {job}`) adds the job to `journey.careers` (the last
+  one is `journey.career`); each job's `CAREER_STEPS` (`packages/shared/src/journey.ts`) then count and show in the
+  passport with its own ranks. Jobs: IT, nurse. With a job, the day's 8:00 bus goes to work (`storySteps`,
+  `CAREER_WORKPLACE`). To add a job: `CAREERS`, `CAREER_GAMES`, its steps and ranks, its games in
+  `apps/web/src/ui/area/activities/careerData.ts`.
 - Admin: every area is editable; Style Corner items can be sold out / on sale (World → sold out & sale).
 

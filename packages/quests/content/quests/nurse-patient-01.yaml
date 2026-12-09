@@ -1,0 +1,14 @@
+id: nurse-patient-01
+npc: nurse
+level: A2
+title: A New Patient Arrives
+intro: Amara plays a patient who has just arrived on the ward. Check their name and date of birth, ask about pain and allergies, and explain what you will do next.
+goals:
+  - { id: name, desc: "Ask the patient's name and date of birth" }
+  - { id: pain, desc: "Ask where it hurts and how bad the pain is (0 to 10)" }
+  - { id: allergy, desc: "Ask if the patient has any allergies" }
+  - { id: explain, desc: "Explain kindly what you will do (take the temperature, call the doctor…)" }
+target_vocab: [date of birth, pain, allergic, temperature, blood pressure]
+target_phrases: ["Can you tell me your full name and date of birth?", "On a scale of 0 to 10, how bad is the pain?", "Are you allergic to anything?", "I'm going to take your temperature."]
+max_turns: 12
+reward: { xp: 60, coins: 12 }

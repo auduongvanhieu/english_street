@@ -1,0 +1,14 @@
+id: nurse-handover-01
+npc: nurse
+level: B1
+title: The Shift Handover
+intro: Your shift is ending. Tell Amara about your patients so the next nurse knows what to do.
+goals:
+  - { id: patient, desc: "Say which patient you are talking about (name and bed)" }
+  - { id: happened, desc: "Say what happened during your shift (past simple)" }
+  - { id: now, desc: "Describe how the patient is now (temperature, pain…)" }
+  - { id: next, desc: "Say what the next nurse needs to do and when" }
+target_vocab: [handover, bed, temperature, medicine, check]
+target_phrases: ["Mr. Brown in bed 3 had a quiet night.", "Her temperature went down to 37.2.", "He needs his pain tablets at two o'clock.", "Please check on her every hour."]
+max_turns: 10
+reward: { xp: 70, coins: 15 }

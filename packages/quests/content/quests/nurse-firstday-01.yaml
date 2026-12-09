@@ -1,0 +1,15 @@
+id: nurse-firstday-01
+npc: nurse
+level: A2
+title: First Shift on the Ward
+intro: It is your first shift as a nurse at City Hospital. Introduce yourself to Amara, ask about your patients today and about one hospital rule.
+goals:
+  - { id: greet, desc: "Say hello and introduce yourself as the new nurse" }
+  - { id: shift, desc: "Ask what time your shift starts or ends" }
+  - { id: patients, desc: "Ask about one patient on the ward today" }
+  - { id: rule, desc: "Ask about one rule (hands, badge, medicine, calling a doctor…)" }
+  - { id: ready, desc: "Thank Amara and say you are ready" }
+target_vocab: [shift, ward, patient, chart, wash your hands]
+target_phrases: ["Hi, I'm the new nurse.", "When does my shift finish?", "Can you tell me about the patient in bed 3?", "I'm ready to start."]
+max_turns: 12
+reward: { xp: 60, coins: 12 }

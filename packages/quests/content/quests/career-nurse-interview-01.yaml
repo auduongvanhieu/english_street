@@ -1,0 +1,15 @@
+id: career-nurse-interview-01
+npc: advisor
+level: B1
+title: Nurse Job Interview Practice
+intro: Grace plays the interviewer for a nurse job at City Hospital. Tell her about yourself, why you want to be a nurse and how you help people, then ask her a question.
+goals:
+  - { id: intro, desc: "Tell her about yourself in two or three sentences" }
+  - { id: why, desc: "Explain why you want to be a nurse" }
+  - { id: example, desc: "Describe a time you helped or looked after someone" }
+  - { id: stress, desc: "Say how you stay calm when you are busy or stressed" }
+  - { id: question, desc: "Ask the interviewer a question about the job (shifts, training…)" }
+target_vocab: [care, patient, calm, shift, team, training]
+target_phrases: ["I want to be a nurse because I like caring for people.", "Once, I looked after my grandmother when…", "When I'm busy, I…", "Could you tell me about the shifts?"]
+max_turns: 12
+reward: { xp: 90, coins: 20 }

@@ -193,50 +193,76 @@ export const BONUS_STEPS: JourneyStep[] = [{ id: APP_INSTALL_STEP, kind: 'bonus'
 // ---- careers ---------------------------------------------------------------------------------------------
 /**
  * Jobs you can register for at the Career Centre (activity tab, event `career_register {job}`). Registering
- * saves the job in JourneyState.career; from then on that job's CAREER_STEPS count (all open at once) and the
- * passport shows them with a rank. More jobs come later (CAREER_SOON, shown as "coming soon").
+ * adds the job to JourneyState.careers (and makes it the current one, `career`); from then on that job's
+ * CAREER_STEPS count (all open at once) and the passport shows them with a rank. You can hold several jobs.
+ * More jobs come later (CAREER_SOON, shown as "coming soon").
  */
-export const CAREERS = ['it'] as const;
+export const CAREERS = ['it', 'nurse'] as const;
 export type CareerId = (typeof CAREERS)[number];
-export const CAREER_INFO: Record<CareerId, { icon: string; name: string }> = { it: { icon: '💻', name: 'IT' } };
+export const CAREER_INFO: Record<CareerId, { icon: string; name: string }> = {
+  it: { icon: '💻', name: 'IT' },
+  nurse: { icon: '🩺', name: 'Nurse' },
+};
 export const CAREER_SOON = [
-  { icon: '🩺', name: 'Nurse' },
   { icon: '👨‍🍳', name: 'Chef' },
   { icon: '🎨', name: 'Designer' },
   { icon: '👩‍🏫', name: 'Teacher' },
 ];
 export const isCareer = (v: unknown): v is CareerId => typeof v === 'string' && (CAREERS as readonly string[]).includes(v);
-const IT_GAMES = ['career_it_helpdesk_done', 'career_it_bug_done', 'career_it_standup_done'];
+/** Every job registered for (older states only have `career`). */
+export const careersOf = (st: { career?: CareerId; careers?: CareerId[] }): CareerId[] => [...new Set([...(st.careers ?? []), ...(st.career ? [st.career] : [])])];
+/** The three solo games of each job (career_<job>_<game>_done {pass}). */
+export const CAREER_GAMES: Record<CareerId, string[]> = { it: ['helpdesk', 'bug', 'standup'], nurse: ['ward', 'chart', 'handover'] };
+const gameEvents = (j: CareerId) => CAREER_GAMES[j].map((g) => `career_${j}_${g}_done`);
 const job = (j: CareerId, tasks: [string, JourneyGoal, JourneyGuide, number, number][]): JourneyStep[] =>
   tasks.map(([id, goal, guide, xp, coins]) => ({ id: `c-${j}-${id}`, kind: 'career' as const, job: j, goal, reward: R(xp, coins), guide }));
 const desk: JourneyGuide = { area: 'career' };
-export const CAREER_STEPS: JourneyStep[] = job('it', [
-  ['helpdesk', { event: 'career_it_helpdesk_done', where: { pass: true } }, desk, 20, 6],
-  ['bug', { event: 'career_it_bug_done', where: { pass: true } }, desk, 20, 6],
-  ['standup', { event: 'career_it_standup_done', where: { pass: true } }, desk, 20, 6],
-  ['words', { event: 'word_card_open', where: { area: 'career' }, count: 8 }, { area: 'career' }, 15, 4],
-  ['firstday', { event: 'quest_end', where: { npc: 'techlead', status: 'completed' } }, { npc: 'techlead' }, 30, 8],
-  ['overtime', { event: IT_GAMES, where: { pass: true }, count: 6 }, desk, 30, 10],
-  ['interview', { event: 'quest_end', where: { npc: 'advisor', status: 'completed' } }, { npc: 'advisor' }, 40, 15],
-]);
-/** Ranks by number of the job's tasks done (the last one = all of them). */
-export const CAREER_RANKS: { at: number; name: string }[] = [
-  { at: 0, name: 'Intern' },
-  { at: 2, name: 'Junior' },
-  { at: 4, name: 'Developer' },
-  { at: 6, name: 'Senior' },
-  { at: 7, name: 'Tech Lead' },
+const passed = (j: CareerId, g: string): JourneyGoal => ({ event: `career_${j}_${g}_done`, where: { pass: true } });
+export const CAREER_STEPS: JourneyStep[] = [
+  ...job('it', [
+    ['helpdesk', passed('it', 'helpdesk'), desk, 20, 6],
+    ['bug', passed('it', 'bug'), desk, 20, 6],
+    ['standup', passed('it', 'standup'), desk, 20, 6],
+    ['words', { event: 'word_card_open', where: { area: 'career' }, count: 8 }, { area: 'career' }, 15, 4],
+    ['firstday', { event: 'quest_end', where: { npc: 'techlead', status: 'completed' } }, { npc: 'techlead' }, 30, 8],
+    ['overtime', { event: gameEvents('it'), where: { pass: true }, count: 6 }, desk, 30, 10],
+    ['interview', { event: 'quest_end', where: { questId: 'career-interview-01', status: 'completed' } }, { npc: 'advisor' }, 40, 15],
+  ]),
+  ...job('nurse', [
+    ['ward', passed('nurse', 'ward'), desk, 20, 6],
+    ['chart', passed('nurse', 'chart'), desk, 20, 6],
+    ['handover', passed('nurse', 'handover'), desk, 20, 6],
+    ['words', { event: 'word_card_open', where: { area: 'hospital' }, count: 8 }, { area: 'hospital' }, 15, 4],
+    ['firstday', { event: 'quest_end', where: { npc: 'nurse', status: 'completed' } }, { npc: 'nurse' }, 30, 8],
+    ['overtime', { event: gameEvents('nurse'), where: { pass: true }, count: 6 }, desk, 30, 10],
+    ['interview', { event: 'quest_end', where: { questId: 'career-nurse-interview-01', status: 'completed' } }, { npc: 'advisor' }, 40, 15],
+  ]),
 ];
+/** Ranks of each job by number of its tasks done (the last one = all of them). */
+const RANK_AT = [0, 2, 4, 6, 7];
+export const CAREER_RANKS: Record<CareerId, { at: number; name: string }[]> = {
+  it: ['Intern', 'Junior', 'Developer', 'Senior', 'Tech Lead'].map((name, i) => ({ at: RANK_AT[i]!, name })),
+  nurse: ['Student Nurse', 'Junior Nurse', 'Staff Nurse', 'Senior Nurse', 'Head Nurse'].map((name, i) => ({ at: RANK_AT[i]!, name })),
+};
 export const careerSteps = (j: CareerId) => CAREER_STEPS.filter((s) => s.job === j);
 export function careerRank(j: CareerId, done: string[]): { rank: number; name: string; done: number; total: number } {
   const steps = careerSteps(j);
   const n = steps.filter((s) => done.includes(s.id)).length;
   let rank = 0;
-  CAREER_RANKS.forEach((r, i) => n >= r.at && (rank = i));
-  return { rank, name: CAREER_RANKS[rank]!.name, done: n, total: steps.length };
+  CAREER_RANKS[j].forEach((r, i) => n >= r.at && (rank = i));
+  return { rank, name: CAREER_RANKS[j][rank]!.name, done: n, total: steps.length };
 }
 
-export const ALL_STEPS: JourneyStep[] = [...MAIN_STEPS, ...AREA_STEPS, ...CAREER_STEPS, ...DAILY_SKILLS, ...DAILY_POOL, ...STORY_STEPS, ...BONUS_STEPS];
+/** Where each job works: once you have a job, the day's 8:00 bus goes there instead of to school. */
+export const CAREER_WORKPLACE: Record<CareerId, AreaId> = { it: 'career', nurse: 'hospital' };
+const WORK_BUS = CAREERS.map((j) => ({ id: `s2-work-${j}`, kind: 'story' as const, hour: 8, job: j, goal: { event: 'bus_ride', where: { to: CAREER_WORKPLACE[j] } }, reward: R(10, 3), guide: { area: CAREER_WORKPLACE[j] } }));
+/** A day in English Street for this player: with a job (the last chosen), the bus goes to work, not to school. */
+export function storySteps(st: { career?: CareerId }): (JourneyStep & { hour: number })[] {
+  const work = st.career && WORK_BUS.find((s) => s.job === st.career);
+  return work ? STORY_STEPS.map((s) => (s.id === 's2-bus' ? work : s)) : STORY_STEPS;
+}
+
+export const ALL_STEPS: JourneyStep[] = [...MAIN_STEPS, ...AREA_STEPS, ...CAREER_STEPS, ...DAILY_SKILLS, ...DAILY_POOL, ...STORY_STEPS, ...WORK_BUS, ...BONUS_STEPS];
 export const stepById = (id: string) => ALL_STEPS.find((s) => s.id === id);
 
 /** Saved per player (User.gameState.journey). */
@@ -260,8 +286,10 @@ export interface JourneyState {
   storyBonus?: boolean;
   /** main chapters count in any order (2026-11-07); set once the old events were looked at again */
   mainAny?: boolean;
-  /** the job registered for at the Career Centre (its CAREER_STEPS count) */
+  /** the job chosen last at the Career Centre (shown first) */
   career?: CareerId;
+  /** every job registered for (their CAREER_STEPS count); see careersOf() */
+  careers?: CareerId[];
 }
 /** What the API sends to the game. */
 export interface JourneyView {

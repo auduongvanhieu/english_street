@@ -78,6 +78,8 @@ export const NPC_CHIBI: Record<string, ChibiSpec> = {
   coach: npc({ body: 'hoodie', skin: '#c98e62', hair: '#1c1410', hairStyle: 'spiky', top: '#43a047', bottom: '#1b5e20', shoes: '#f2f2f2', hat: 'cap', hatColor: '#f2c94c' }),
   // Career Centre: Grace the career advisor (indigo blazer), Ken the IT team lead (hoodie, glasses, staff badge)
   advisor: npc({ body: 'suit', skin: '#a86e45', hair: '#1c1410', hairStyle: 'bob', top: '#3f51b5', bottom: '#263238', shoes: '#3a2a22', extras: ['badge'] }),
+  // City Hospital: Amara the head nurse (teal scrubs, staff badge)
+  nurse: npc({ body: 'suit', skin: '#6b4226', hair: '#1c1410', hairStyle: 'buns', top: '#26a69a', bottom: '#26a69a', shoes: '#f2f2f2', extras: ['badge'] }),
   techlead: npc({ body: 'hoodie', skin: '#e0ac80', hair: '#1c1410', hairStyle: 'spiky', top: '#37474f', bottom: '#5c6bc0', shoes: '#f2f2f2', glasses: 'round', extras: ['badge'] }),
 };
 /** Shoppers queueing at the supermarket checkouts. */

@@ -15,9 +15,12 @@ import { useLang, useT } from '../i18n';
 import { ERROR_TEXT } from '../net/api';
 import { usePay } from '../store/pay';
 import { useArea } from '../store/area';
+import { useJourney } from '../store/journey';
+import { careersOf, stepById } from '@es/shared';
+import { JobDesk } from './area/activities/careerGames';
 
 /** NPCs whose area activity (the area guide's first tab) is the main thing to do with them. */
-const DESK_NPCS: Record<string, string> = { advisor: '💼', techlead: '💻' };
+const DESK_NPCS: Record<string, string> = { advisor: '💼', techlead: '💻', nurse: '🩺' };
 
 export function NpcPanel() {
   const id = useGame((s) => s.panelNpc);
@@ -81,6 +84,26 @@ export function NpcPanel() {
 }
 
 // ---------------------------------------------------------------- Menu
+/** Amara (City Hospital): the nurse games right here once you are a nurse; before that, the way to the Career Centre. */
+function NurseDesk() {
+  const t = useT();
+  const st = useJourney((s) => s.view?.state);
+  const [open, setOpen] = useState(false);
+  const nurse = !!st && careersOf(st).includes('nurse');
+  if (open && nurse) return <div className="mb-4 rounded-xl border p-2"><JobDesk job="nurse" onBack={() => setOpen(false)} /></div>;
+  const reg = stepById('a-career-register');
+  return (
+    <button
+      type="button"
+      onClick={() => (nurse ? setOpen(true) : reg && (useGame.getState().closePanel(), useJourney.getState().go(reg)))}
+      className="mb-4 flex min-h-12 w-full items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-start text-sm font-semibold text-white"
+    >
+      <span className="text-xl">🩺</span>
+      {nurse ? t('Nurse work: ward round, patient chart, handover') : t('Want to work here? Register as a nurse at the Career Centre')}
+    </button>
+  );
+}
+
 function Menu({ npcId, greeting, quests, pairQuests, playerName }: { npcId: string; greeting: string; quests: { id: string; title: string; level: string }[]; pairQuests: { id: string; title: string; level: string; roles: { id: string; label: string }[] }[]; playerName: string }) {
   const { start, loading, error } = useConversation();
   const t = useT();
@@ -93,10 +116,12 @@ function Menu({ npcId, greeting, quests, pairQuests, playerName }: { npcId: stri
   return (
     <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
       <p className="mb-4 rounded-xl bg-blue-50 px-4 py-3 text-blue-900" dir="ltr">“{greeting}”</p>
-      {DESK_NPCS[npcId] ? (
+      {npcId === 'nurse' ? (
+        <NurseDesk />
+      ) : DESK_NPCS[npcId] ? (
         <button type="button" onClick={() => (closePanel(), useArea.getState().setPanel(true, 'activity'))} className="mb-4 flex min-h-12 w-full items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-start text-sm font-semibold text-white">
           <span className="text-xl">{DESK_NPCS[npcId]}</span>
-          {npcId === 'advisor' ? t('Career desk: register for a job') : t('Work with the IT team: help desk, bug hunt, stand-up')}
+          {npcId === 'advisor' ? t('Career desk: register for a job') : npcId === 'nurse' ? t('Nurse work: ward round, patient chart, handover') : t('Work with the IT team: help desk, bug hunt, stand-up')}
         </button>
       ) : null}
       <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{t('Quests')}</h3>

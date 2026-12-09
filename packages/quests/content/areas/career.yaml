@@ -1,6 +1,6 @@
 id: career
 title: Bright Future Career Centre
-intro: Welcome to the Career Centre! Register for a career at the career desk, learn the words of the job and work with the IT team — help desk, bug hunt and the morning stand-up.
+intro: Welcome to the Career Centre! Register for a career at the career desk (IT or nurse), learn the words of the job and practise your work — the IT help desk and stand-up, or the nurse's ward round and shift handover.
 categories:
   - { id: jobs, label: People at work }
   - { id: computer, label: Computers and devices }
@@ -8,12 +8,14 @@ categories:
   - { id: software, label: Software }
   - { id: actions, label: What we do with computers }
   - { id: work, label: Work and careers }
+  - { id: nursing, label: Nursing }
 groups:
   - { id: register, label: At the career desk }
   - { id: helpdesk, label: Help desk }
   - { id: standup, label: The stand-up meeting }
   - { id: email, label: Work emails }
   - { id: interview, label: Job interviews }
+  - { id: ward, label: On the ward }
 items:
   - id: it-support
     en: "IT support"
@@ -395,6 +397,123 @@ items:
     sentences:
       - { en: "What are your skills?", level: A1 }
       - { en: "Problem solving is an important skill in IT.", level: A2 }
+  - id: patient
+    en: "patient"
+    plural: "patients"
+    icon: 🛌
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "The patient is in bed 3.", level: A1 }
+      - { en: "The nurse asks the patient how he feels.", level: A2 }
+      - { en: "Nurses check every patient at the start of the shift.", level: B1 }
+  - id: pain
+    en: "pain"
+    icon: 🤕
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "Where is the pain?", level: A1 }
+      - { en: "On a scale of 0 to 10, how bad is the pain?", level: A2 }
+      - { en: "If the pain gets worse, press the button and a nurse will come.", level: B1 }
+  - id: temperature
+    en: "temperature"
+    plural: "temperatures"
+    icon: 🌡️
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "I'm going to take your temperature.", level: A1 }
+      - { en: "Her temperature is 38.6, so she has a fever.", level: A2 }
+      - { en: "We check his temperature every four hours and write it in the chart.", level: B1 }
+  - id: blood-pressure
+    en: "blood pressure"
+    icon: 🩺
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "Let me check your blood pressure.", level: A2 }
+      - { en: "His blood pressure is 120 over 80. That's normal.", level: A2 }
+      - { en: "Please sit still and don't talk while I take your blood pressure.", level: B1 }
+  - id: pulse
+    en: "pulse"
+    icon: 💓
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "I'm going to check your pulse.", level: A1 }
+      - { en: "Her pulse is 72 beats a minute.", level: A2 }
+      - { en: "If his pulse is very fast, call the doctor at once.", level: B1 }
+  - id: medicine
+    en: "medicine"
+    plural: "medicines"
+    icon: 💊
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "It's time for your medicine.", level: A1 }
+      - { en: "Take this medicine after lunch.", level: A2 }
+      - { en: "Never give medicine before you check the patient's name and chart.", level: B1 }
+  - id: injection
+    en: "injection"
+    plural: "injections"
+    icon: 💉
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "The injection is very quick.", level: A1 }
+      - { en: "The nurse gave him an injection in his arm.", level: A2 }
+      - { en: "Some patients are scared of injections, so explain what you are doing.", level: B1 }
+  - id: allergy
+    en: "allergy"
+    plural: "allergies"
+    icon: 🤧
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "Do you have any allergies?", level: A1 }
+      - { en: "She is allergic to penicillin.", level: A2 }
+      - { en: "Allergies are written in red at the top of the patient's chart.", level: B1 }
+  - id: chart
+    en: "chart"
+    plural: "charts"
+    icon: 📋
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "Write it in the chart, please.", level: A1 }
+      - { en: "The chart says he takes two tablets a day.", level: A2 }
+      - { en: "Always read the chart before you give a patient anything.", level: B1 }
+  - id: wheelchair
+    en: "wheelchair"
+    plural: "wheelchairs"
+    icon: ♿
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "Sit in the wheelchair, please.", level: A1 }
+      - { en: "I'll take you to the X-ray room in a wheelchair.", level: A2 }
+      - { en: "Put the brakes on before the patient gets out of the wheelchair.", level: B1 }
+  - id: shift
+    en: "shift"
+    plural: "shifts"
+    icon: 🕖
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "My shift starts at seven.", level: A1 }
+      - { en: "I'm working the night shift this week.", level: A2 }
+      - { en: "The early shift finishes at three, and then the late shift takes over.", level: B1 }
+  - id: handover
+    en: "handover"
+    plural: "handovers"
+    icon: 🔁
+    pos: noun
+    category: nursing
+    sentences:
+      - { en: "The handover is at three o'clock.", level: A2 }
+      - { en: "In the handover, I tell the next nurse about my patients.", level: A2 }
+      - { en: "A good handover says what happened, how the patient is now and what to do next.", level: B1 }
 phrases:
   - { en: "I'd like to register for a career in IT.", level: A2, group: register }
   - { en: "I'm good at computers and I like solving problems.", level: A2, group: register }
@@ -418,6 +537,14 @@ phrases:
   - { en: "I'm interested in IT because I enjoy solving problems.", level: B1, group: interview }
   - { en: "Once, our Wi-Fi stopped working, so I restarted the router.", level: B1, group: interview }
   - { en: "Could you tell me more about the team?", level: B1, group: interview }
+  - { en: "I'd like to register as a nurse.", level: A2, group: register }
+  - { en: "Hello, I'm your nurse today.", level: A1, group: ward }
+  - { en: "Can you tell me your full name and date of birth?", level: A2, group: ward }
+  - { en: "On a scale of 0 to 10, how bad is the pain?", level: A2, group: ward }
+  - { en: "Are you allergic to anything?", level: A2, group: ward }
+  - { en: "I'm going to take your temperature.", level: A2, group: ward }
+  - { en: "Mrs. Lee in bed five had a fever last night.", level: B1, group: ward }
+  - { en: "He needs his pain tablets at two o'clock.", level: B1, group: ward }
 quiz:
   - id: forgot-password
     question: "You forgot your password. What do you say to IT support?"
@@ -459,3 +586,18 @@ quiz:
     options: ["Best regards,", "Bye bye bye!", "See ya, dude", "The end."]
     answer: 0
     level: A2
+  - id: nurse-pain
+    question: "A patient says: \"My leg really hurts.\" What does a good nurse say?"
+    options: ["I'm sorry. On a scale of 0 to 10, how bad is the pain?", "Stop complaining.", "Go for a run.", "Your leg is fine."]
+    answer: 0
+    level: A2
+  - id: nurse-allergy
+    question: "\"She is allergic to penicillin\" means…"
+    options: ["penicillin makes her ill, so she must not take it", "she likes penicillin", "she takes penicillin every day", "penicillin is her favourite food"]
+    answer: 0
+    level: A2
+  - id: nurse-handover
+    question: "In a shift handover, which sentence tells the next nurse what to do?"
+    options: ["Please check her temperature every hour.", "She had a fever last night.", "Mr. Brown is in bed three.", "I liked my shift."]
+    answer: 0
+    level: B1

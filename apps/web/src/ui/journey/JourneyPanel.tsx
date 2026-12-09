@@ -1,6 +1,6 @@
 import { InstallCard } from '../InstallApp';
 import { useEffect, useState } from 'react';
-import { AREA_STEPS, CAREER_INFO, careerRank, careerSteps, stepById, DAILY_BONUS, DAILY_POOL, DAILY_SKILLS, INVITE_PAY_CHAPTER, INVITE_REWARD, MAIN_STEPS, STAMP_AREAS, STORY_BONUS, STORY_STEPS, type JourneyStep } from '@es/shared';
+import { AREA_STEPS, CAREER_INFO, careerRank, careersOf, careerSteps, stepById, DAILY_BONUS, DAILY_POOL, DAILY_SKILLS, INVITE_PAY_CHAPTER, INVITE_REWARD, MAIN_STEPS, STAMP_AREAS, STORY_BONUS, storySteps, type JourneyStep } from '@es/shared';
 import { getPlayerId } from '../../net/player';
 import { Panel, DailyContent } from '../ProfilePanels';
 import { useJourney } from '../../store/journey';
@@ -103,7 +103,7 @@ export function JourneyPanel() {
         <>
           <p className="mb-2 text-sm text-gray-600">{t('A day in English Street: from morning to night, one step after another. New every day. All 8: +{xp} XP, +{coins} coins.', STORY_BONUS)}</p>
           <ol className="space-y-2">
-            {STORY_STEPS.map((s, i) => (
+            {storySteps(st).map((s, i) => (
               <li key={s.id} className="flex items-start gap-2">
                 <span className="w-12 shrink-0 pt-3 text-right font-mono text-xs text-gray-500">{String(s.hour).padStart(2, '0')}:00</span>
                 <div className="min-w-0 flex-1">
@@ -171,18 +171,18 @@ export function JourneyPanel() {
   );
 }
 
-/** 💼 The career registered for at the Career Centre: rank and its tasks; before that, how to register. */
+/** 💼 The jobs registered for at the Career Centre: rank and tasks of each; before that, how to register. */
 function CareerCard() {
   const t = useT();
   const st = useJourney((x) => x.view?.state);
   if (!st) return null;
-  const job = st.career;
-  if (!job) {
+  const jobs = careersOf(st);
+  if (!jobs.length) {
     const reg = stepById('a-career-register');
     return (
       <div className="mb-3 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50 p-3">
         <div className="font-semibold">💼 {t('Careers')}</div>
-        <p className="text-sm text-gray-600">{t('Register for a job at the Career Centre to unlock its tasks. The first job is IT.')}</p>
+        <p className="text-sm text-gray-600">{t('Register for a job at the Career Centre to unlock its tasks: IT or nurse.')}</p>
         {reg ? (
           <ul className="mt-2">
             <StepRow s={reg} done={false} />
@@ -191,27 +191,35 @@ function CareerCard() {
       </div>
     );
   }
-  const rank = careerRank(job, st.done);
+  // the current job first, open
+  const order = [...jobs].sort((a, b) => Number(b === st.career) - Number(a === st.career));
   return (
-    <details open className="mb-3 rounded-xl border-2 border-indigo-300 bg-indigo-50">
-      <summary className="flex cursor-pointer list-none items-center gap-2 p-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-xl">{CAREER_INFO[job].icon}</span>
-        <span className="flex-1">
-          <span className="block text-xs text-indigo-700">{t('Your career')}</span>
-          <b>
-            {t(CAREER_INFO[job].name)} · {t(rank.name)}
-          </b>
-        </span>
-        <span className="text-sm text-gray-600">
-          {rank.done}/{rank.total}
-        </span>
-      </summary>
-      <ul className="space-y-2 px-3 pb-3">
-        {careerSteps(job).map((s) => (
-          <StepRow key={s.id} s={s} done={st.done.includes(s.id)} progress={st.prog[s.id]} />
-        ))}
-      </ul>
-    </details>
+    <>
+      {order.map((job, i) => {
+        const rank = careerRank(job, st.done);
+        return (
+          <details key={job} open={i === 0} className="mb-3 rounded-xl border-2 border-indigo-300 bg-indigo-50">
+            <summary className="flex cursor-pointer list-none items-center gap-2 p-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-xl">{CAREER_INFO[job].icon}</span>
+              <span className="flex-1">
+                <span className="block text-xs text-indigo-700">{t('Your career')}</span>
+                <b>
+                  {t(CAREER_INFO[job].name)} · {t(rank.name)}
+                </b>
+              </span>
+              <span className="text-sm text-gray-600">
+                {rank.done}/{rank.total}
+              </span>
+            </summary>
+            <ul className="space-y-2 px-3 pb-3">
+              {careerSteps(job).map((s) => (
+                <StepRow key={s.id} s={s} done={st.done.includes(s.id)} progress={st.prog[s.id]} />
+              ))}
+            </ul>
+          </details>
+        );
+      })}
+    </>
   );
 }
 
