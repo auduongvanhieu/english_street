@@ -35,9 +35,10 @@ export function NextStepChip({ touch }: { touch: boolean }) {
         <span className="min-w-0 flex-1">
         {/* phones: one small line (the title only) so it does not cover the street */}
         <div className={`text-[10px] font-semibold uppercase tracking-wide text-amber-600 ${touch ? 'hidden' : ''}`}>{step.kind === 'main' ? t('Journey') : step.kind === 'career' ? `💼 ${t('Career')}` : step.area ? `${step.area === 'river' ? '🚣' : AREA_INFO[step.area].icon} ${t('Passport')}` : t('Today')}</div>
-        <div className={`truncate font-semibold ${touch ? 'text-xs' : 'text-sm'}`}>
-          {tx.title}
-          {need > 1 ? <span className="ml-1 font-normal text-gray-500">{`${Math.min(prog, need)}/${need}`}</span> : null}
+        {/* the count stays visible when the title is cut */}
+        <div className={`flex min-w-0 items-center gap-1 font-semibold ${touch ? 'text-xs' : 'text-sm'}`}>
+          <span className="truncate">{tx.title}</span>
+          {need > 1 ? <span className="shrink-0 rounded-full bg-amber-100 px-1.5 text-[11px] font-bold text-amber-700">{`${Math.min(prog, need)}/${need}`}</span> : null}
         </div>
         </span>
       </button>
