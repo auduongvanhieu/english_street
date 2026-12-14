@@ -233,6 +233,7 @@ void [useT];
 export function JobDesk({ job, onBack }: { job: CareerId; onBack?: () => void }) {
   const t = useT();
   const done = useJourney((s) => s.view?.state.done) ?? [];
+  const prog = useJourney((s) => s.view?.state.prog);
   const [game, setGame] = useState<CareerGame | null>(null);
   const [round, setRound] = useState(0);
   const [result, setResult] = useState<{ game: CareerGame; correct: number; total: number; xp: number; coins: number; capped: boolean } | null>(null);
@@ -256,6 +257,7 @@ export function JobDesk({ job, onBack }: { job: CareerId; onBack?: () => void })
     setRound((n) => n + 1);
   };
 
+  const busy = stepById(`c-${job}-overtime`);
   if (result) {
     const pass = result.correct >= PASS;
     return (
@@ -263,6 +265,11 @@ export function JobDesk({ job, onBack }: { job: CareerId; onBack?: () => void })
         <div className="text-4xl">{result.correct === result.total ? '🏆' : pass ? '🎉' : '💪'}</div>
         <p className="mt-2 text-lg font-bold">{t('{score} / {total} correct', { score: result.correct, total: result.total })}</p>
         <p className="text-sm">{pass ? t('Task passed! Well done.') : t('You need {n} right to pass. Try again!', { n: PASS })}</p>
+        {busy && !done.includes(busy.id) ? (
+          <p className="mx-auto mt-1 w-fit rounded-full bg-indigo-100 px-3 py-0.5 text-xs font-semibold text-indigo-700">
+            {stepText(busy).title}: {Math.min(prog?.[busy.id] ?? 0, busy.goal.count ?? 6)}/{busy.goal.count ?? 6}
+          </p>
+        ) : null}
         <p className="text-sm text-emerald-700">
           +{result.xp} XP{result.coins ? ` · +${result.coins} 🪙` : ''} {result.capped ? `(${t('daily quiz limit reached')})` : ''}
         </p>
@@ -326,9 +333,17 @@ export function JobDesk({ job, onBack }: { job: CareerId; onBack?: () => void })
       <div className="rounded-xl border bg-white p-2">
         <div className="mb-1 text-xs font-semibold text-gray-500">{t('Career tasks')}</div>
         {careerSteps(job).map((s) => (
-          <div key={s.id} className="flex items-center gap-2 py-0.5 text-sm">
-            <span>{done.includes(s.id) ? '✅' : '⬜'}</span>
-            <span className={done.includes(s.id) ? 'text-gray-400 line-through' : ''}>{stepText(s).title}</span>
+          <div key={s.id} className="py-0.5 text-sm">
+            <div className="flex items-center gap-2">
+              <span>{done.includes(s.id) ? '✅' : '⬜'}</span>
+              <span className={`flex-1 ${done.includes(s.id) ? 'text-gray-400 line-through' : ''}`}>{stepText(s).title}</span>
+              {!done.includes(s.id) && (s.goal.count ?? 1) > 1 ? (
+                <span className="rounded-full bg-indigo-100 px-2 text-xs font-semibold text-indigo-700">
+                  {Math.min(prog?.[s.id] ?? 0, s.goal.count!)}/{s.goal.count}
+                </span>
+              ) : null}
+            </div>
+            {!done.includes(s.id) && (s.goal.count ?? 1) > 1 ? <p className="ms-7 text-xs text-gray-500">{stepText(s).how}</p> : null}
           </div>
         ))}
         {mentor && !done.includes(mentor.id) ? (

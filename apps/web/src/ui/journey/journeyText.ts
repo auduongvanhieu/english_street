@@ -104,7 +104,7 @@ const CAREER: Record<string, Text> = {
   standup: { title: tk('Stand-up: pass a round'), how: tk('In the Career desk panel, play Stand-up meeting and put 3 of 5 sentences in order.'), say: 'Yesterday I fixed two bugs.' },
   words: { title: tk('Learn 8 work words'), how: tk('Open 8 word cards in the Career Centre guide (Work words).') },
   firstday: { title: tk('First day in the IT team'), how: tk('Talk to Ken, the team lead in the IT office, and finish a conversation with him.'), say: 'What should I do first?' },
-  overtime: { title: tk('Busy week: pass 6 IT games'), how: tk('Pass 6 rounds of Help desk, Bug hunt or Stand-up meeting in all.') },
+  overtime: { title: tk('Busy week: pass 6 IT games'), how: tk('Play any of the 3 games above (Help desk, Bug hunt, Stand-up meeting) and get 3 of 5 right. Each round you pass counts: 6 in all.') },
   interview: { title: tk('Job interview'), how: tk('Talk to Grace at the career desk and finish a conversation with her: practise a job interview.'), say: "I'm interested in IT because I enjoy solving problems." },
   // 🩺 nurse (full ids: the parts after "c-<job>-" are the same as IT's)
   'c-nurse-ward': { title: tk('Ward round: pass a round'), how: tk('In the Career desk panel (Nurse), play Ward round and answer 3 of 5 patients well.'), say: 'On a scale of 0 to 10, how bad is the pain?' },
@@ -112,7 +112,7 @@ const CAREER: Record<string, Text> = {
   'c-nurse-handover': { title: tk('Shift handover: pass a round'), how: tk('In the Career desk panel (Nurse), play Shift handover and put 3 of 5 sentences in order.'), say: 'He needs his tablets at two.' },
   'c-nurse-words': { title: tk('Learn 8 hospital words'), how: tk('Open 8 word cards in the City Hospital guide.') },
   'c-nurse-firstday': { title: tk('First shift on the ward'), how: tk('Talk to Amara, the head nurse at City Hospital, and finish a conversation with her.'), say: "Hi, I'm the new nurse." },
-  'c-nurse-overtime': { title: tk('Busy week: pass 6 nurse games'), how: tk('Pass 6 rounds of Ward round, Patient chart or Shift handover in all.') },
+  'c-nurse-overtime': { title: tk('Busy week: pass 6 nurse games'), how: tk('Play any of the 3 games above (Ward round, Patient chart, Shift handover) and get 3 of 5 right. Each round you pass counts: 6 in all.') },
   'c-nurse-interview': { title: tk('Nurse job interview'), how: tk('Talk to Grace at the career desk and practise the nurse job interview with her.'), say: 'I want to be a nurse because I like caring for people.' },
 };
 
