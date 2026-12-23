@@ -22,12 +22,25 @@ export function useKeyboardInset() {
       // iOS scrolls the whole page up to show the focused field, which drags the game and the HUD with it
       if (window.scrollY !== 0 || document.documentElement.scrollTop !== 0) window.scrollTo(0, 0);
     };
+    // iOS can report the size before the keyboard has finished sliding in: measure again a little later
+    let timers: ReturnType<typeof setTimeout>[] = [];
+    const settle = () => {
+      timers.forEach(clearTimeout);
+      timers = [80, 300, 700].map((ms) => setTimeout(update, ms));
+    };
     update();
     vv.addEventListener('resize', update);
     vv.addEventListener('scroll', update);
+    window.addEventListener('focusin', settle);
+    window.addEventListener('focusout', settle);
+    window.addEventListener('resize', settle);
     return () => {
+      timers.forEach(clearTimeout);
       vv.removeEventListener('resize', update);
       vv.removeEventListener('scroll', update);
+      window.removeEventListener('focusin', settle);
+      window.removeEventListener('focusout', settle);
+      window.removeEventListener('resize', settle);
       root.style.removeProperty('--kb');
       root.style.removeProperty('--vvh');
       root.style.removeProperty('--vvbottom');

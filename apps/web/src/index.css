@@ -10,5 +10,11 @@ html.kb-open .hud-top { display: none; }
 /* keyboard open: sheets (NPC talk, forms) fill exactly the visible part of the screen, so the input sits right on the
    keyboard. A padding of the keyboard height was lifted twice on iOS (the page was already shrunk or panned). */
 html.kb-open .es-sheet { position: fixed; inset: auto 0; top: var(--vvtop, 0px); height: var(--vvh, 100dvh); }
+/* little room above the keyboard: the card may scroll (the browser brings the focused field into view), the chat
+   goals take one line that scrolls sideways and the messages give up their space first, so the input stays visible */
+html.kb-open .es-sheet > div { overflow-y: auto; }
+html.kb-open .es-goals { flex-wrap: nowrap; flex-shrink: 0; overflow-x: auto; }
+.es-chat-list { min-height: 160px; }
+html.kb-open .es-chat-list { min-height: 0; }
 /* phones: the top-right menu opens as a row across the top; the chips on the left step aside meanwhile */
 html.hud-row-open .hud-left { display: none; }

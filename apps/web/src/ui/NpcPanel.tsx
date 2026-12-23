@@ -299,11 +299,11 @@ function Chat({ npcId, lang }: { npcId: string; lang: string }) {
   return (
     <>
       {state.goals.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 border-b px-4 py-2">
+        <div className="es-goals flex flex-wrap gap-1.5 border-b px-4 py-2">
           {state.goals.map((g) => {
             const done = state.goalsDone.includes(g.id);
             return (
-              <span key={g.id} className={`rounded-full px-2.5 py-0.5 text-xs ${done ? 'bg-green-100 text-green-800 line-through' : 'bg-gray-100 text-gray-700'}`}>
+              <span key={g.id} className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs ${done ? 'bg-green-100 text-green-800 line-through' : 'bg-gray-100 text-gray-700'}`}>
                 {done ? '✓ ' : '○ '}
                 <span dir="ltr">{g.desc}</span>
               </span>
@@ -315,7 +315,7 @@ function Chat({ npcId, lang }: { npcId: string; lang: string }) {
         </div>
       )}
 
-      <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-3" style={{ minHeight: 160 }}>
+      <div ref={listRef} className="es-chat-list flex-1 space-y-3 overflow-y-auto px-4 py-3">
         {state.messages.map((m, i) => (
           <Bubble key={i} m={m} lang={lang} npcId={npcId} onReplay={m.role === 'assistant' && voice.ttsSupported ? () => useVoice.getState().speakAs(npcId, m.content, lang) : undefined} />
         ))}
@@ -362,6 +362,10 @@ function Chat({ npcId, lang }: { npcId: string; lang: string }) {
           disabled={loading || state.finished}
           maxLength={500}
           enterKeyHint="send"
+          name="es-chat"
+          autoComplete="off"
+          autoCorrect="on"
+          autoCapitalize="sentences"
           className="min-h-11 flex-1 rounded-lg border px-3 py-2 text-base disabled:bg-gray-50 sm:text-sm"
         />
         <button type="submit" disabled={loading || state.finished || !text.trim()} className="min-h-11 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
